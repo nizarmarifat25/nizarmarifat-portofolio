@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nizar Marifat — Frontend Engineer</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Portfolio of Nizar Marifat, a passionate Frontend Engineer specializing in building enterprise web applications, modern UIs, and robust architectures using Vue, React, and modern JavaScript.">
+    <meta name="keywords"
+        content="Nizar Marifat, Frontend Engineer, Web Developer, Vue.js, React.js, Portfolio, UI/UX, Web Platform">
+    <meta name="author" content="Nizar Marifat">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nizarmarifat.com/">
+    <meta property="og:title" content="Nizar Marifat — Frontend Engineer">
+    <meta property="og:description"
+        content="Portfolio of Nizar Marifat, a passionate Frontend Engineer specializing in building enterprise web applications and modern UIs.">
+    <meta property="og:image" content="./assets/nizar-bg.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://nizarmarifat.com/">
+    <meta property="twitter:title" content="Nizar Marifat — Frontend Engineer">
+    <meta property="twitter:description"
+        content="Portfolio of Nizar Marifat, a passionate Frontend Engineer specializing in building enterprise web applications and modern UIs.">
+    <meta property="twitter:image" content="./assets/nizar-bg.png">
+
+    <link rel="icon" type="image/png" href="./assets/nizar-bt-2.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">Nizar</div>
+        <div class="nav-links">
+            <a href="index.html#hero" class="nav-link">Home</a>
+            <a href="index.html#about" class="nav-link">About</a>
+            <a href="index.html#experience" class="nav-link">Experience</a>
+            <a href="projects.html" class="nav-link active">Projects</a>
+        </div>
+        <div class="hamburger-menu" id="hamburgerMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- SCROLL PROGRESS BAR -->
+    <div id="scroll-progress"></div>
+
+    <!-- PROJECTS -->
+    <section class="projects projects-page" id="projects">
+        <div class="projects-header" style="position: relative; align-items: center;">
+            <a href="index.html" class="btn-see-all"
+                style="padding: 10px 20px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">&larr;
+                Back to Home</a>
+            <div>
+                <span class="eyebrow">Portfolio</span>
+                <h2 class="section-title" style="margin-bottom: 5px;">All Projects</h2>
+
+            </div>
+
+        </div>
+
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="vue">Vue / Nuxt</button>
+            <button class="filter-btn" data-filter="react">React / Next</button>
+            <button class="filter-btn" data-filter="others">Others</button>
+        </div>
+        <div class="projects-grid">
+
+            <!-- Project 1: DDS -->
+            <div class="project-card highlight" data-category="others" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/dds.png" alt="DDS Preview" class="project-card-image" style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>Daging di Hari Sabtu (DDS)</h3>
+                    <div class="stack-tags">
+                        <span class="tag">Community</span>
+                        <span class="tag">Web Platform</span>
+                        <span class="tag">Education</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow" style="color: var(--gold);">Founder & Lead Developer</span>
+                    <div class="meta-desc">A web-based learning community platform that serves as a space for sharing
+                        knowledge, skills, and experiences for free in a casual yet high-quality environment. Every
+                        Saturday, the community hosts thematic discussion sessions—ranging from Web Dev and UI/UX to
+                        JavaScript and Content Creation—guided by "Chefs" (expert contributors in their respective
+                        fields).</div>
+                    <div class="meta-features"></div>
+                </div>
+            </div>
+
+            <!-- Project 2: PLTS Atap -->
+            <div class="project-card" data-category="vue" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/plts.png" alt="PLTS Atap Preview" class="project-card-image"
+                        style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>PLTS Atap (Front & Back Office)</h3>
+                    <div class="stack-tags">
+                        <span class="tag">Vue 3</span>
+                        <span class="tag">Pinia</span>
+                        <span class="tag">Leaflet</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Enterprise Renewable Energy Platform</span>
+                    <div class="meta-desc">A comprehensive enterprise system to manage the national solar panel (PLTS
+                        Atap) program. This consists of two core systems: a public <b>Front Office</b> portal for
+                        multi-step technical registrations and a <b>Back Office</b> management suite for real-time
+                        analytics, geospatial tracking, and approval workflows.</div>
+                    <div class="meta-features">
+                        <ul>
+                            <li><strong>End-to-End Workflow:</strong> Seamless integration from public application
+                                submission to internal technical verification and field construction tracking.</li>
+                            <li><strong>Complex Form Handling:</strong> Built extensive technical registration forms
+                                handling document uploads, capacity validation, and real-time regional quota tracking.
+                            </li>
+                            <li><strong>Dynamic RBAC & Approvals:</strong> Designed multi-level verification workflows
+                                across hierarchical units.</li>
+                            <li><strong>Geospatial Mapping:</strong> Integrated Leaflet maps for visual tracking and
+                                monitoring of solar panel installations.</li>
+                            <li><strong>Enterprise Security & DevOps:</strong> Utilized CryptoJS (AES) for client-side
+                                encryption of sensitive data, fully containerized with Docker and GitLab CI/CD.</li>
+                        </ul>
+                    </div>
+                    <div class="meta-tags">
+                        <span class="tag">Vue 3</span>
+                        <span class="tag">Vite 5</span>
+                        <span class="tag">Pinia</span>
+                        <span class="tag">Ant Design Vue</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">ApexCharts</span>
+                        <span class="tag">Leaflet</span>
+                        <span class="tag">CryptoJS (AES)</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">GitLab CI/CD</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: Admin Dashboard EV & Green Energy -->
+            <div class="project-card" data-category="vue" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/backoffice.png" alt="Admin Dashboard EV Preview" class="project-card-image"
+                        style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>Admin Dashboard — EV & Green Energy</h3>
+                    <div class="stack-tags">
+                        <span class="tag">Nuxt.js</span>
+                        <span class="tag">Vuex</span>
+                        <span class="tag">Bootstrap-Vue</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Enterprise Backoffice Platform</span>
+                    <div class="meta-desc">An enterprise-scale backoffice web platform comprising over 55 modules
+                        designed to manage a complete green energy ecosystem. It seamlessly integrates operations for
+                        Electric Vehicles (EV), Renewable Energy Certificates (REC), and solar panels into a single,
+                        unified real-time data management system.</div>
+                    <div class="meta-features">
+                        <ul>
+                            <li><strong>Dashboard & Analytics:</strong> Interactive data visualization for sales,
+                                customer realization, and performance comparisons using Highcharts.</li>
+                            <li><strong>Request Management:</strong> Multi-level approval workflows for EVs, RECs, and
+                                service requests.</li>
+                            <li><strong>EV Monitoring (EV2GO):</strong> Tracking for registrations, home charging,
+                                transactions, and partner ecosystems (ATPM/Dealers).</li>
+                            <li><strong>REC Management:</strong> Plant management, bundling, certification, and public
+                                news administration.</li>
+                            <li><strong>Dynamic CMS & RBAC:</strong> Complete content management capabilities coupled
+                                with strict Role-Based Access Control.</li>
+                            <li><strong>Advanced Utilities:</strong> In-browser PDF/Excel report generation and
+                                interactive geospatial mapping using Leaflet.</li>
+                        </ul>
+                    </div>
+                    <div class="meta-tags">
+                        <span class="tag">Nuxt.js 2</span>
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">Vuex</span>
+                        <span class="tag">Nuxt Auth</span>
+                        <span class="tag">Bootstrap-Vue</span>
+                        <span class="tag">Highcharts</span>
+                        <span class="tag">Leaflet</span>
+                        <span class="tag">jsPDF</span>
+                        <span class="tag">Vuelidate</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">GitLab CI/CD</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: Online Survey Management System -->
+            <div class="project-card" data-category="vue" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/survei-app.png" alt="Survey Management Preview" class="project-card-image"
+                        style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>Online Survey Management System</h3>
+                    <div class="stack-tags">
+                        <span class="tag">Vue 3</span>
+                        <span class="tag">Vite 7</span>
+                        <span class="tag">Tailwind v4</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Enterprise Web Application</span>
+                    <div class="meta-desc">A production-ready enterprise field survey management platform designed to
+                        handle complex workflows—from task assignments to real-time field tracking and advanced data
+                        analytics. The architecture is highly scalable, featuring clean separation of concerns (views,
+                        stores, services, composables, types) and a complete DevOps deployment lifecycle.</div>
+                    <div class="meta-features">
+                        <ul>
+                            <li><strong>Analytics Dashboard:</strong> Real-time survey data visualization utilizing
+                                Chart.js (bar, pie, progress charts).</li>
+                            <li><strong>Task & Workflow Management:</strong> End-to-end Work Order (WO) assignment and
+                                reassignment for field agents.</li>
+                            <li><strong>Field Agent Monitoring:</strong> Live performance tracking and field data
+                                collection management.</li>
+                            <li><strong>Advanced Tracking & Categorization:</strong> Ownership status tracking, change
+                                of ownership monitoring, and detailed failure categorization/analysis.</li>
+                            <li><strong>Document Management:</strong> Secure upload and administration of survey-related
+                                documents.</li>
+                            <li><strong>Data Export:</strong> Direct generation and export of survey reports to Excel
+                                using SheetJS.</li>
+                        </ul>
+                    </div>
+                    <div class="meta-tags">
+                        <span class="tag">Vue 3</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Vite 7</span>
+                        <span class="tag">Tailwind CSS v4</span>
+                        <span class="tag">Reka UI</span>
+                        <span class="tag">Pinia</span>
+                        <span class="tag">TanStack Table</span>
+                        <span class="tag">VeeValidate & Zod</span>
+                        <span class="tag">Chart.js</span>
+                        <span class="tag">Axios</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">GitLab CI/CD</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5: MIV Frontend — Master RTR -->
+            <div class="project-card" data-category="vue" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/miv.png" alt="MIV Master RTR Preview" class="project-card-image"
+                        style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>MIV - Master Instansi Vertikal</h3>
+                    <div class="stack-tags">
+                        <span class="tag">Vue 3</span>
+                        <span class="tag">Microfrontend</span>
+                        <span class="tag">WebDataRocks</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Enterprise Financial System</span>
+                    <div class="meta-desc">An enterprise-grade internal web platform for monitoring, verifying, and
+                        authorizing government agency financial reports. Built using a Micro-frontend architecture
+                        (Module Federation), it seamlessly connects data from multiple legacy systems into a centralized
+                        interface.</div>
+                    <div class="meta-features">
+                        <ul>
+                            <li><strong>Dashboard Overview:</strong> Real-time widgets summarizing billing data,
+                                customers, and work units.</li>
+                            <li><strong>Multi-Level Monitoring:</strong> Centralized tracking of bank flagging, document
+                                authorizations, and unpending requests.</li>
+                            <li><strong>Document Authorization Flow:</strong> Complex multi-step approval workflow
+                                (request → verification → authorization) for government institutions.</li>
+                            <li><strong>Data-Heavy UI:</strong> Implementation of pivot/OLAP tables using WebDataRocks
+                                and real-time visualization with ApexCharts.</li>
+                            <li><strong>Advanced Export:</strong> Direct browser-side generation of complex Excel and
+                                PDF reports without backend bottleneck.</li>
+                            <li><strong>Master Data Management:</strong> Comprehensive CRUD for regions, institutions,
+                                banks, and accounting codes.</li>
+                        </ul>
+                    </div>
+                    <div class="meta-tags">
+                        <span class="tag">Vue 3</span>
+                        <span class="tag">Vite 5</span>
+                        <span class="tag">Module Federation</span>
+                        <span class="tag">Pinia</span>
+                        <span class="tag">Ant Design Vue 4</span>
+                        <span class="tag">TailwindCSS</span>
+                        <span class="tag">WebDataRocks</span>
+                        <span class="tag">ApexCharts</span>
+                        <span class="tag">ExcelJS</span>
+                        <span class="tag">jsPDF</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">GitLab CI/CD</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 6: NEWITO Frontend Porting -->
+            <div class="project-card" data-category="vue" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/newito-porting.png" alt="NEWITO Porting Preview" class="project-card-image"
+                        style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>NEWITO Porting</h3>
+                    <div class="stack-tags">
+                        <span class="tag">Vue 3</span>
+                        <span class="tag">Vite 5</span>
+                        <span class="tag">Microfrontend</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Enterprise Microfrontend Architecture</span>
+                    <div class="meta-desc">An internal web application designed for managing Work Orders (WO) and field
+                        operations. Rebuilt as a microfrontend utilizing Module Federation, allowing it to be seamlessly
+                        embedded into other shell applications without dependency conflicts.</div>
+                    <div class="meta-features">
+                        <ul>
+                            <li><strong>Secure Auth:</strong> Token-based secure access ensuring seamless navigation
+                                across features.</li>
+                            <li><strong>Real-time Dashboard:</strong> Single-page layout delivering real-time KPIs and
+                                complete operational overview before initiating tasks.</li>
+                            <li><strong>Receivables Management:</strong> Efficiently track and manage receivables
+                                directly without relying on spreadsheets.</li>
+                            <li><strong>WO Assignment:</strong> Structured task assignment to field agents, covering
+                                both standard and specialized Work Orders.</li>
+                            <li><strong>Reassign WO:</strong> One-click task reassignment capability when original
+                                agents are unavailable.</li>
+                            <li><strong>Live Monitoring:</strong> Real-time tracking of agent locations, task progress,
+                                and execution speed.</li>
+                            <li><strong>Master Data Management:</strong> Centralized and tidy control for user roles,
+                                agents, and RBM data.</li>
+                            <li><strong>Browser-based Print/Export:</strong> Direct generation and export to PDF or
+                                Excel from the browser without third-party tools.</li>
+                        </ul>
+                    </div>
+                    <div class="meta-tags">
+                        <span class="tag">Vue 3</span>
+                        <span class="tag">Vite 5</span>
+                        <span class="tag">Vue Router 4</span>
+                        <span class="tag">Pinia</span>
+                        <span class="tag">Ant Design Vue 4</span>
+                        <span class="tag">TailwindCSS</span>
+                        <span class="tag">Leaflet</span>
+                        <span class="tag">ApexCharts</span>
+                        <span class="tag">crypto-js</span>
+                        <span class="tag">GitLab CI/CD</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Kubernetes</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 7: RME -->
+            <div class="project-card" data-category="react" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/rme.png" alt="RME Preview" class="project-card-image" style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>Electronic Medical Record (RME)</h3>
+                    <div class="stack-tags">
+                        <span class="tag">Next.js 15</span>
+                        <span class="tag">React 19</span>
+                        <span class="tag">Tailwind</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Full-Stack Web App</span>
+                    <div class="meta-desc">A web-based clinic management system integrating the entire operational
+                        workflow—from patient registration, medical records, and medical inventory management, to
+                        financial transaction reporting—into a single centralized platform.</div>
+                    <div class="meta-features">
+                        <ul>
+                            <li><strong>Authentication:</strong> Secure role-based access for staff and clinic owners.
+                            </li>
+                            <li><strong>Patient Reservation:</strong> Streamlined visit and reservation workflow.</li>
+                            <li><strong>Medical Records:</strong> Digital recording and management of patient data.</li>
+                            <li><strong>Master Data Management:</strong> Centralized CRUD for Doctors, Nurses, Patients,
+                                Medicines, Specialties, Insurance, and Medical Procedures.</li>
+                            <li><strong>Reporting & Analytics:</strong> Financial transaction reporting and an exclusive
+                                Owner Dashboard.</li>
+                        </ul>
+                    </div>
+                    <div class="meta-tags">
+                        <span class="tag">Next.js 15</span>
+                        <span class="tag">React 19</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">HeroUI</span>
+                        <span class="tag">Framer Motion</span>
+                        <span class="tag">React Query v5</span>
+                        <span class="tag">NextAuth</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 8: Mining ERP -->
+            <div class="project-card" data-category="react" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/zodiak-group.jpeg" alt="ERP Preview" class="project-card-image"
+                        style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>Mining ERP</h3>
+                    <div class="stack-tags">
+                        <span class="tag">React JS</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">Bootstrap</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Enterprise System</span>
+                    <div class="meta-desc">An all-in-one system to manage mining operations efficiently. It offers
+                        secure authentication, end-to-end coal production control, and accurate financial management for
+                        journals, ledgers, and reports. The system also manages vehicle fleets, including service
+                        schedules and fuel tracking. With real-time monitoring of revenue, production, and sales, you
+                        gain valuable insights for better decisions.</div>
+                    <div class="meta-features"></div>
+                </div>
+            </div>
+
+            <!-- Project 9: Geotour Batur -->
+            <div class="project-card" data-category="react" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/geotour.jpeg" alt="Geotour Preview" class="project-card-image"
+                        style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>Geotour Batur</h3>
+                    <div class="stack-tags">
+                        <span class="tag">ReactJs</span>
+                        <span class="tag">Bootstrap</span>
+                        <span class="tag">Git</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Landing Page</span>
+                    <div class="meta-desc">The GEOTOUR BATUR landing page showcases the company profile with a modern
+                        and interactive design. It features a fully responsive layout for a seamless experience across
+                        all devices and integrated background music to enhance the visitor's atmosphere.</div>
+                    <div class="meta-features"></div>
+                </div>
+            </div>
+
+            <!-- Project 10: Arya Fire -->
+            <div class="project-card" data-category="others" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/arya-fire.jpeg" alt="Arya Fire Preview" class="project-card-image"
+                        style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>Arya Fire</h3>
+                    <div class="stack-tags">
+                        <span class="tag">PHP</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">CSS</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Management App</span>
+                    <div class="meta-desc">A specialized application providing strong reminders and management for fire
+                        extinguisher replacements to ensure safety compliance.</div>
+                    <div class="meta-features"></div>
+                    <div class="meta-tags">
+                        <span class="tag">PHP</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">HTML</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 11: Wedding Invitation -->
+            <div class="project-card" data-category="others" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/wedding.png" alt="Wedding Preview" class="project-card-image"
+                        style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>Wedding Invitation</h3>
+                    <div class="stack-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Digital Product</span>
+                    <div class="meta-desc">A digital wedding invitation designed to make your special day unforgettable.
+                        It features a dynamic comment box where guests can leave heartfelt messages in real time,
+                        background music to create a romantic atmosphere, and a wedding day countdown. With a built-in
+                        payment gateway QR, guests can easily send gifts securely.</div>
+                    <div class="meta-features"></div>
+                </div>
+            </div>
+
+            <!-- Project 12: Kas Kita -->
+            <div class="project-card" data-category="react" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/kaskita.png" alt="Kas Kita Preview" class="project-card-image"
+                        style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>Kas Kita</h3>
+                    <div class="stack-tags">
+                        <span class="tag">Next.js 16</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Drizzle ORM</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Group Finance Management App</span>
+                    <div class="meta-desc">A full-stack web application for managing group savings and finances with
+                        precision. Built to handle the complete financial lifecycle of a group — from member onboarding
+                        to monthly dues tracking and real-time financial reporting. The system enforces role-based
+                        access control, ensuring admins have full management capabilities while members have read-only
+                        visibility into the group's financial health.</div>
+                    <div class="meta-features">
+                        <ul>
+                            <li><b>Role-Based Authentication</b> — Secure login system with Admin and Member roles,
+                                access controlled via middleware.</li>
+                            <li><b>Member Management</b> — Add, edit, and manage member status (active/inactive) with
+                                contact information.</li>
+                            <li><b>Monthly Dues Tracking</b> — Record dues payments per member per month/year with
+                                configurable default amounts.</li>
+                            <li><b>Transaction Management</b> — Log income & expenses with categories, descriptions, and
+                                member associations.</li>
+                            <li><b>Financial Categories</b> — Classify transactions by income or expense type for clean
+                                reporting.</li>
+                            <li><b>Real-Time Dashboard</b> — A live overview of the group's financial summary at a
+                                glance.</li>
+                        </ul>
+                    </div>
+                    <div class="meta-tags">
+                        <span class="tag">Next.js 16</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Drizzle ORM</span>
+                        <span class="tag">NextAuth v5</span>
+                        <span class="tag">shadcn/ui</span>
+                        <span class="tag">TanStack Query</span>
+                        <span class="tag">Tailwind CSS v4</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 13: Nizara AI -->
+            <div class="project-card" data-category="react" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/nizarai.png" alt="Nizara AI Preview" class="project-card-image"
+                        style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>Nizara AI</h3>
+                    <div class="stack-tags">
+                        <span class="tag">Laravel</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Groq API</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">AI-Powered SaaS · Sales Page Generator</span>
+                    <div class="meta-desc">From product idea to high-converting sales page — in seconds. Nizara AI is a
+                        SaaS platform that lets users generate professional, persuasive sales pages simply by filling in
+                        their product details. Powered by the Groq API and LLaMA 3.3-70b, it delivers agency-quality
+                        copywriting — headlines, benefits, features, testimonials, and CTAs — instantly, in multiple
+                        languages.</div>
+                    <div class="meta-features">
+                        <ul>
+                            <li><b>AI Copywriting Engine</b> — Generate a complete sales page (headline, subheadline,
+                                benefits, CTA) using LLaMA 3.3-70b via Groq API.</li>
+                            <li><b>Multi-Language Support</b> — Copywriting output feels natural and fluent in every
+                                target language.</li>
+                            <li><b>Custom Themes</b> — Choose a visual theme for the sales page that matches your brand
+                                identity.</li>
+                            <li><b>History &amp; Management</b> — Save, edit, and delete previously generated sales
+                                pages.</li>
+                            <li><b>Auth System</b> — User registration, login, and profile management via Laravel Breeze
+                                + Sanctum.</li>
+                            <li><b>Real-Time Preview</b> — Instantly preview the generated result without a page
+                                refresh.</li>
+                        </ul>
+                    </div>
+                    <div class="meta-tags">
+                        <span class="tag">Laravel 13</span>
+                        <span class="tag">PHP 8.3</span>
+                        <span class="tag">React 18</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Inertia.js</span>
+                        <span class="tag">Tailwind CSS v4</span>
+                        <span class="tag">Groq API</span>
+                        <span class="tag">LLaMA 3.3-70b</span>
+                        <span class="tag">Docker</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 14: RTR -->
+            <div class="project-card" data-category="vue" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/rtr.png" alt="RTR Preview" class="project-card-image" style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>RTR — Record to Report</h3>
+                    <div class="stack-tags">
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">Micro-Frontend</span>
+                        <span class="tag">SAP</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Enterprise Internal Web App · PLN</span>
+                    <div class="meta-desc">RTR (Record to Report) is an enterprise-grade internal web application built
+                        for PLN to support end-to-end financial processes — from transaction recording and credit
+                        control to accounts receivable management and centralized financial reporting. Architected as a
+                        Micro-Frontend, it integrates seamlessly into a larger application ecosystem via Vite Module
+                        Federation.</div>
+                    <div class="meta-features">
+                        <ul>
+                            <li><b>Centralized Reporting</b> — Main financial, control, and monitoring reports
+                                consolidated in a single platform.</li>
+                            <li><b>Credit Control</b> — Monitor PRR status, receivable write-offs, DUPR entries, and
+                                credit balance.</li>
+                            <li><b>Accounts Receivable</b> — Manage receivables, current balances, prepaid accounts, and
+                                outstanding arrears.</li>
+                            <li><b>Revenue Billing</b> — Track offline settlements, debit notes, restitutions, and DPP
+                                mutations.</li>
+                            <li><b>SAP Integration</b> — Direct connection to the company's SAP ERP system for live data
+                                sync.</li>
+                            <li><b>Vertical Instance Management</b> — Customer data management with multi-level
+                                verification and approval workflows.</li>
+                            <li><b>Global Menu Search</b> — Dynamic search across all RTR modules for fast navigation.
+                            </li>
+                            <li><b>Multi-Format Export</b> — Generate reports to Excel &amp; PDF directly from the
+                                browser.</li>
+                        </ul>
+                    </div>
+                    <div class="meta-tags">
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">Pinia</span>
+                        <span class="tag">Vite</span>
+                        <span class="tag">Module Federation</span>
+                        <span class="tag">Micro-Frontend</span>
+                        <span class="tag">SAP</span>
+                        <span class="tag">Ant Design Vue</span>
+                        <span class="tag">TypeScript</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 15: NEWITO (NEWITO) -->
+            <div class="project-card" data-category="vue" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/new-ito.jpg" alt="NEWITO Preview" class="project-card-image"
+                        style="object-fit: cover;">
+                </div>
+                <div class="project-card-body">
+                    <h3>NEWITO</h3>
+                    <div class="stack-tags">
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">Leaflet.js</span>
+                        <span class="tag">ICON+</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Work Order Management System · ICON+</span>
+                    <div class="meta-desc">An internal web-based backoffice platform designed to streamline the
+                        operational workflow of field technicians. From task distribution to real-time monitoring, the
+                        system eliminates reliance on manual processes and accelerates the resolution of field work
+                        orders at scale.</div>
+                    <div class="meta-features">
+                        <ul>
+                            <li><b>Work Order Management</b> — Efficiently assign, print, and reassign work orders to
+                                field officers.</li>
+                            <li><b>Dashboard &amp; Monitoring</b> — Visualize work order execution data in real-time
+                                with interactive charts.</li>
+                            <li><b>Interactive Map</b> — Monitor WO locations and field officer positions using
+                                Leaflet.js with marker clustering.</li>
+                            <li><b>User Management</b> — Centralized account and access control management for all field
+                                officers.</li>
+                            <li><b>Receivables Data</b> — Integrated customer receivable data to support operational
+                                decision-making.</li>
+                            <li><b>OTP Authentication</b> — Secure two-step login verification for all users.</li>
+                        </ul>
+                    </div>
+                    <div class="meta-tags">
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">Pinia</span>
+                        <span class="tag">Leaflet.js</span>
+                        <span class="tag">Vite</span>
+                        <span class="tag">Ant Design Vue</span>
+                        <span class="tag">TypeScript</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 16: Portal Pelanggan PLN -->
+            <div class="project-card" data-category="vue" onclick="openModal(this)">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/layanan-pln.jpg" alt="Portal Pelanggan PLN Preview" class="project-card-image"
+                        style="object-fit: cover;" onerror="this.src='nizar-bg (2).png'">
+                </div>
+                <div class="project-card-body">
+                    <h3>Portal Pelanggan PLN</h3>
+                    <div class="stack-tags">
+                        <span class="tag">Nuxt.js</span>
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">PLN</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Public Self-Service Platform · PLN</span>
+                    <div class="meta-desc">A comprehensive self-service digital platform serving millions of PLN
+                        customers. It enables users to access various electrical services seamlessly without visiting
+                        physical branches — from new connection requests and electric vehicle monitoring to renewable
+                        energy certificate transactions. I contributed to several critical modules within this evolving
+                        digital ecosystem.</div>
+                    <div class="meta-features">
+                        <ul>
+                            <li><b>EV Ecosystem</b> — Full module for HCS (Home Charging System) registration, real-time
+                                application tracking, discount unbundling, and used EV monitoring integrated with
+                                registered customer data.</li>
+                            <li><b>GEAS &amp; REC</b> — Green energy services allowing B2B customers to select dedicated
+                                renewable plants and process Renewable Energy Certificate transactions (Regular,
+                                Enterprise, Signature, Ramadhan).</li>
+                            <li><b>Service Requests</b> — Online applications for New Connections, Power Upgrades, and
+                                Temporary Connections, complete with a built-in fee simulation feature.</li>
+                            <li><b>Auth &amp; Accounts</b> — Secure login, registration, email verification, and
+                                identity confirmation utilizing @nuxtjs/auth, Google reCAPTCHA, and Vuex persisted
+                                state.</li>
+                            <li><b>SPKLU Partnership</b> — A portal for business partners to join the Public EV Charging
+                                Station network, featuring sharing models, registration workflows, and backend
+                                integration.</li>
+                        </ul>
+                    </div>
+                    <div class="meta-tags">
+                        <span class="tag">Nuxt.js 2</span>
+                        <span class="tag">Vue.js 2</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Vuex</span>
+                        <span class="tag">Bootstrap Vue</span>
+                        <span class="tag">Ant Design Vue</span>
+                        <span class="tag">Axios</span>
+                        <span class="tag">reCAPTCHA</span>
+                        <span class="tag">Highcharts</span>
+                        <span class="tag">Leaflet</span>
+                        <span class="tag">pdf-lib</span>
+                        <span class="tag">CryptoJS</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">GitLab CI/CD</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer id="contact">
+        <div class="footer-top">
+            <h2 class="footer-title">Let's Connect</h2>
+            <p class="footer-subtitle">Open for opportunities</p>
+        </div>
+
+        <div class="footer-links-wrapper">
+            <a href="https://github.com/nizarmarifat25" target="_blank" class="footer-link-card" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                    </path>
+                </svg>
+            </a>
+
+            <a href="https://wa.me/6282258766060" target="_blank" class="footer-link-card" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+            </a>
+
+            <a href="#" onclick="copyEmail(event)" class="footer-link-card" aria-label="Email">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+            </a>
+
+            <a href="https://www.linkedin.com/in/nizar-marifat/" target="_blank" class="footer-link-card"
+                aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&#169; 2026 Nizar Marifat. All rights reserved.</span>
+            <span>Crafted with passion.</span>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast">Email copied to clipboard!</div>
+
+    <!-- MODAL COMPONENT (Hidden by Default) -->
+    <div id="project-modal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-container" onclick="event.stopPropagation()">
+            <button class="btn-close" onclick="closeModal(event)">&times;</button>
+            <img id="modal-img" src="" alt="Project Preview" class="modal-img-preview">
+
+            <div id="modal-eyebrow" class="eyebrow"></div>
+            <h2 id="modal-title"></h2>
+            <div id="modal-desc"></div>
+            <div id="modal-features"></div>
+
+            <div id="modal-tags" class="stack-tags" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <!-- JS SCRIPT FOR MODAL LOGIC -->
+    <script src="./script.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.projects-grid .project-card');
+
+            // 1. Initial Animation with Staggering
+            projectCards.forEach((card, index) => {
+                card.classList.add('animate-in');
+                card.style.animationDelay = (index * 0.1) + 's';
+            });
+
+            // 2. Filter Logic
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filter = btn.getAttribute('data-filter');
+
+                    let visibleCount = 0;
+                    projectCards.forEach(card => {
+                        card.classList.remove('animate-in');
+                        card.style.animationDelay = '0s';
+
+                        const category = card.getAttribute('data-category');
+                        if (filter === 'all' || category === filter) {
+                            card.classList.remove('hidden');
+
+                            // slight delay to re-trigger animation
+                            setTimeout(() => {
+                                card.classList.add('animate-in');
+                                card.style.animationDelay = (visibleCount * 0.1) + 's';
+                                visibleCount++;
+                            }, 10);
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
