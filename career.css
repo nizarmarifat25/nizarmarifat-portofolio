@@ -1,0 +1,246 @@
+/* Experience is an ordinary, fully readable list until the scene is ready. */
+.career-stage[hidden] { display: none; }
+.experience.chapters {
+    --stage-height: calc(100svh - var(--nav) - 10px);
+    --step: clamp(390px, 66svh, 820px);
+    display: block;
+    position: relative;
+    overflow-anchor: none;
+}
+.chapters > .career-header, .chapters > .timeline { display: none; }
+.career-stage {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: var(--stage-height);
+    padding: clamp(4px, 1.3svh, 18px) 0 clamp(10px, 2.8svh, 36px);
+    gap: clamp(10px, 2svh, 24px);
+    overflow: clip;
+    container: career / size;
+}
+.chapters.scrubbing { height: calc(2 * var(--stage-height) + 4.6 * var(--step)); }
+.scrubbing .career-stage {
+    position: sticky;
+    top: calc(var(--nav) + 10px);
+}
+.scrubbing + #projects {
+    margin-top: calc(var(--nav) + 10px - 100svh);
+    position: relative;
+    pointer-events: none;
+}
+.scrubbing + #projects .work-content { background: var(--paper); transform-origin: top left; }
+.scrubbing + #projects.work-ready .work-content { pointer-events: auto; }
+.career-top, .career-controls, .chapter-time { display: flex; align-items: center; gap: clamp(14px, 1.7vw, 28px); }
+.career-rule { flex: 1; height: 1px; background: currentColor; }
+.career-count { font-size: clamp(14px, 1.12vw, 20px); font-weight: 750; font-variant-numeric: tabular-nums; }
+.career-top a { font-size: clamp(14px, 1.12vw, 20px); font-weight: 750; color: var(--blue); padding-block: 8px; }
+.career-top a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.career-body {
+    display: grid;
+    grid-template-columns: 40fr 60fr;
+    align-items: center;
+    gap: 2.2cqw;
+    min-height: 0;
+}
+.career-art {
+    width: min(100%, 107cqh);
+    aspect-ratio: 800 / 570;
+    justify-self: end;
+    position: relative;
+    isolation: isolate;
+    clip-path: inset(0 round var(--radius));
+    border-radius: var(--radius);
+    background: #a7d5ff;
+    user-select: none;
+}
+.workbench { width: 100%; height: 100%; transform-origin: 32.25% 28.42%; }
+.workbench text { letter-spacing: -.04em; }
+.pass-hit {
+    position: absolute;
+    left: 76%;
+    top: 11%;
+    width: 19%;
+    height: 35%;
+    cursor: grab;
+    touch-action: none;
+    border-radius: 10%;
+    rotate: 10deg;
+    transform-origin: top;
+}
+.pass-hit:active { cursor: grabbing; }
+.desk-tip {
+    position: absolute;
+    top: 3%;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    padding: .18em .8em;
+    font: 700 clamp(18px, 2cqw, 32px)/1.2 var(--hand);
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 2em;
+    pointer-events: none;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity .18s;
+}
+.desk-tip.active { opacity: 1; }
+.chapter-time { margin-bottom: 1.6cqh; }
+.chapter-year {
+    display: grid;
+    place-items: center;
+    width: 3.3em;
+    background: var(--orange);
+    border-radius: 100%;
+    color: var(--ink);
+    overflow: hidden;
+    font: 400 min(3.4cqw, 5.6cqh)/1.35 var(--display);
+    rotate: -8deg;
+    text-transform: uppercase;
+}
+.chapter-date { font-size: clamp(14px, 1.25cqw, 23px); font-weight: 700; letter-spacing: -.03em; }
+.chapter-title {
+    font: 400 min(8.95cqw, 16.2cqh)/1.06 var(--display);
+    text-transform: uppercase;
+    letter-spacing: -.035em;
+    margin-left: -.015em;
+}
+.chapter-title span { display: block; overflow: clip; }
+.chapter-title b { display: block; font-weight: 400; }
+.chapter-title span + span { color: var(--blue); }
+.chapter-info { margin-block: 2.2cqh 2.65cqh; }
+.chapter-role {
+    font-size: clamp(20px, min(2.35cqw, 4.5cqh), 46px);
+    font-weight: 800;
+    letter-spacing: -.06em;
+    line-height: 1.12;
+}
+.chapter-company { font-size: clamp(15px, min(1.55cqw, 3cqh), 27px); letter-spacing: -.035em; margin-top: .18em; font-weight: 650; }
+.chapter-note {
+    font-size: clamp(15px, min(1.31cqw, 2.65cqh), 23px);
+    line-height: 1.4;
+    letter-spacing: -.025em;
+    max-width: 40ch;
+    min-height: 4.2em;
+    margin-top: 1.5cqh;
+}
+.chapter-open { height: clamp(44px, 6.8cqh, 60px); font-size: clamp(15px, 1.2cqw, 20px); }
+.chapter-open span { font: 1.4em/1 Arial, sans-serif; }
+.career-controls { justify-content: space-between; gap: 4.5cqw; }
+.career-controls .round { --size: clamp(44px, 4.4cqw, 68px); font: 400 clamp(24px, 2.5cqw, 38px)/1 Arial, sans-serif; flex: none; }
+.career-controls .round:disabled { opacity: .32; pointer-events: none; }
+.career-track {
+    display: flex;
+    justify-content: space-between;
+    flex: 1;
+    position: relative;
+    --radius-dot: clamp(25px, 3.3cqw, 60px);
+}
+.career-track::before, .career-track::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: var(--radius-dot);
+    right: var(--radius-dot);
+    height: 2px;
+    background: var(--ink);
+}
+.career-track::after { transform-origin: left; transform: scaleX(var(--distance, 0)); background: var(--blue); }
+.career-track button {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    gap: 5px;
+    font-size: clamp(13px, 1.18cqw, 19px);
+    letter-spacing: -.035em;
+    font-weight: 700;
+    width: calc(2 * var(--radius-dot));
+    white-space: nowrap;
+}
+.career-track button::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    margin-block: 6px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    transition: scale .25s var(--pop), background .2s;
+}
+.career-track button:hover::before { background: var(--orange); scale: 1.2; }
+.career-track button[aria-current] { color: var(--blue); }
+.career-track button[aria-current]::before { background: var(--blue); scale: 1.4; border-color: var(--blue); box-shadow: inset 0 0 0 3px var(--lime); }
+#job-dialog {
+    width: min(490px, 90vw);
+    max-height: 82svh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: 24px;
+    border: 2px solid;
+    background: var(--paper);
+    color: var(--ink);
+    padding: clamp(22px, 3vw, 36px);
+    box-shadow: 6px 6px var(--ink);
+}
+#job-dialog::backdrop { background: rgb(15 15 26 / .8); }
+#job-dialog .round { float: right; --size: 44px; font-size: 28px; }
+.job-period { font-size: 15px; font-weight: 750; color: var(--blue); line-height: 44px; }
+#job-title { clear: both; font: 400 clamp(38px, 5vw, 56px)/1.08 var(--display); text-transform: uppercase; margin: .35em 0 .1em; }
+.job-company { font-size: 19px; font-weight: 750; }
+.job-tasks ul { padding: 1em 0 0 1.2em; margin: 1em 0 0; border-top: 1px solid; font-size: 16px; }
+@media (max-aspect-ratio: 6/5) {
+    .career-stage { gap: 1.5svh; }
+    .career-body {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+        justify-items: center;
+        gap: 2cqh;
+    }
+    .career-art { order: -1; justify-self: center; width: min(100%, 62cqh); }
+    .career-copy { width: min(100%, 76cqh); position: relative; }
+    .chapter-title { font-size: min(12.3cqw, 7cqh); margin: .8cqh 0 1.3cqh; white-space: nowrap; }
+    .chapter-title span { display: inline-block; vertical-align: top; }
+    .chapter-title span + span { margin-left: .15em; }
+    .chapter-time { margin: 0; gap: 1em; }
+    .chapter-year { font-size: clamp(24px, 4cqh, 40px); }
+    .chapter-info { margin: 0; }
+    .chapter-role { font-size: clamp(20px, 3.2cqh, 31px); }
+    .chapter-company { font-size: clamp(15px, 2cqh, 22px); }
+    .chapter-note { font-size: clamp(15px, 2cqh, 19px); max-width: 100%; margin-top: 1cqh; }
+    .chapter-open { position: absolute; top: 0; right: 0; height: 44px; font-size: 14px; padding: 0 .9em; gap: .45em; }
+    .chapter-open span { font-size: 18px; }
+    .career-controls { gap: 2.2cqw; }
+    .career-top { gap: 12px; }
+}
+@media (max-width: 540px) {
+    .career-count { display: none; }
+    .chapter-open { position: static; margin-top: 1.3cqh; }
+    .career-art { width: min(100%, 55cqh); }
+    .chapter-title { font-size: min(13cqw, 8cqh); }
+    .chapter-note { min-height: 4.2em; margin-top: 8px; font-size: 15px; }
+    .chapter-year { font-size: min(7cqw, 4.4cqh); }
+    .career-track { --radius-dot: 22px; }
+    .career-track button { font-size: 11px; }
+    .chapter-company { margin-top: 2px; }
+    .career-top .eyebrow, .career-top a { font-size: 13px; }
+}
+@media (max-height: 770px) and (max-aspect-ratio: 6/5) {
+    .career-art { width: min(100%, 49cqh); }
+    .chapter-note { display: none; }
+}
+@media (max-height: 710px) and (min-aspect-ratio: 6/5) {
+    .chapter-note { display: none; }
+    .career-art { width: min(100%, 99cqh); }
+}
+@media (max-width: 365px) {
+    .career-track { --radius-dot: 18px; }
+    .career-controls { gap: 1.7cqw; }
+    .career-track button { font-size: 10.5px; }
+}
+@media (min-aspect-ratio: 6/5) and (max-width: 900px) {
+    .chapter-time { gap: 11px; }
+    .chapter-date { font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #job-dialog[open] { animation: arrive .35s var(--ease); }
+}
+
+html.measuring-career { scroll-behavior: auto !important; }

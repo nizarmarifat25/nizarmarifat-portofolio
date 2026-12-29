@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 88">
+  <defs>
+    <rect id="key" x="-32" y="-32" width="64" height="64" rx="16" fill="#fff"/>
+    <ellipse id="orbit" rx="24" ry="9" fill="none" stroke="#07b5e1" stroke-width="2.4"/>
+  </defs>
+  <g transform="translate(40 44) rotate(-10)">
+    <use href="#key"/>
+    <path fill="#42b883" d="M-24-17h10L0 6l14-23h10L0 24Z"/>
+    <path fill="#34495e" d="M-14-17h9L0-8l5-9h9L0 7Z"/>
+  </g>
+  <g transform="translate(113 44) rotate(6)">
+    <use href="#key"/>
+    <use href="#orbit"/><use href="#orbit" transform="rotate(60)"/><use href="#orbit" transform="rotate(-60)"/>
+    <circle r="4.5" fill="#07b5e1"/>
+  </g>
+  <g transform="translate(187 44) rotate(-5)">
+    <use href="#key"/>
+    <path stroke="#00c67c" stroke-width="5" stroke-linejoin="round" fill="none" d="M-23 15-5-16l8 14M-23 15h46L9-10-6 15"/>
+  </g>
+  <g transform="translate(261 44) rotate(8)">
+    <use href="#key"/><circle r="22"/>
+    <path stroke="white" stroke-width="3" fill="none" d="M-9 10v-20h1l21 28M8-10V3"/>
+  </g>
+  <g transform="translate(335 44) rotate(-6)">
+    <use href="#key"/>
+    <path fill="#08b4db" d="M0-15Q-10-15-13-5C-1-18 3 1 13-3Q21-4 24-15C13-3 11-15 0-15M-12 1Q-22 1-24 12C-14 0-10 17 1 14Q9 13 12 2C1 14-1 1-12 1"/>
+  </g>
+  <g transform="translate(408 44) rotate(9)">
+    <use href="#key"/><rect x="-21" y="-21" width="42" height="42" fill="#f7df1e" rx="3"/>
+    <path stroke="#191919" fill="none" stroke-width="4" d="M-3-3v14c0 6-8 6-9 1M16 1c-3-6-13-3-10 2 1 3 11 3 10 9-1 5-10 5-12 0"/>
+  </g>
+</svg>

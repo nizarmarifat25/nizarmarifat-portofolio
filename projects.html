@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nizar Marifat — Frontend Engineer</title>
+    <title>Projects — Nizar Marifat</title>
+    <meta name="theme-color" content="#faf7ec">
 
     <!-- SEO Meta Tags -->
     <meta name="description"
@@ -15,79 +16,79 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://nizarmarifat.com/">
-    <meta property="og:title" content="Nizar Marifat — Frontend Engineer">
+    <meta property="og:url" content="https://nizarmarifat.com/projects.html">
+    <meta property="og:title" content="Projects — Nizar Marifat">
     <meta property="og:description"
         content="Portfolio of Nizar Marifat, a passionate Frontend Engineer specializing in building enterprise web applications and modern UIs.">
-    <meta property="og:image" content="./assets/nizar-bg.png">
+    <meta property="og:image" content="./assets/nizar-bt-2.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://nizarmarifat.com/">
-    <meta property="twitter:title" content="Nizar Marifat — Frontend Engineer">
+    <meta property="twitter:url" content="https://nizarmarifat.com/projects.html">
+    <meta property="twitter:title" content="Projects — Nizar Marifat">
     <meta property="twitter:description"
         content="Portfolio of Nizar Marifat, a passionate Frontend Engineer specializing in building enterprise web applications and modern UIs.">
-    <meta property="twitter:image" content="./assets/nizar-bg.png">
+    <meta property="twitter:image" content="./assets/nizar-bt-2.png">
 
     <link rel="icon" type="image/png" href="./assets/nizar-bt-2.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./deck.css">
+    <script src="./script.js" defer></script>
+    <script src="./assets/vendor/gsap/gsap.min.js" defer></script>
+    <script src="./project-flows.js" defer></script>
+    <script src="./deck.js" defer></script>
 </head>
 
 <body>
-
-    <!-- NAVBAR -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-brand">Nizar</div>
-        <div class="nav-links">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="preloader" id="preloader" aria-hidden="true"><span id="preBar"></span><span id="preCount"></span></div>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <nav class="navbar" id="navbar" aria-label="Main">
+        <a class="nav-brand" href="index.html#hero" aria-label="Nizar Marifat home">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M24 1v46M1 24h46M8 8l32 32M8 40 40 8" stroke="currentColor" stroke-width="9"/>
+            </svg>nizar<span>.</span>
+        </a>
+        <button class="hamburger-menu" id="hamburgerMenu" aria-controls="navigation" aria-expanded="false"
+            aria-label="Toggle navigation"><span></span><span></span></button>
+        <div class="nav-links" id="navigation">
             <a href="index.html#hero" class="nav-link">Home</a>
             <a href="index.html#about" class="nav-link">About</a>
             <a href="index.html#experience" class="nav-link">Experience</a>
-            <a href="projects.html" class="nav-link active">Projects</a>
+            <a href="projects.html" class="nav-link active">Work</a>
         </div>
-        <div class="hamburger-menu" id="hamburgerMenu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+        <a href="#contact" class="btn talk" data-magnetic>Let's talk <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
     </nav>
-
-    <!-- SCROLL PROGRESS BAR -->
-    <div id="scroll-progress"></div>
-
-    <!-- PROJECTS -->
-    <section class="projects projects-page" id="projects">
-        <div class="projects-header" style="position: relative; align-items: center;">
-            <a href="index.html" class="btn-see-all"
-                style="padding: 10px 20px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">&larr;
-                Back to Home</a>
-            <div>
-                <span class="eyebrow">Portfolio</span>
-                <h2 class="section-title" style="margin-bottom: 5px;">All Projects</h2>
-
+    <main id="main">
+        <section class="projects projects-page" id="projects">
+            <div class="archive-cover tile">
+                <a href="index.html" class="back-link"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg> Back to home</a>
+                <h1 class="section-title">All projects<sup>(16)</sup></h1>
+                <p>Enterprise platforms, tools, and experiments</p>
+                <img src="assets/sprint.svg" width="170" height="176" alt="">
             </div>
-
-        </div>
-
-        <div class="filter-container">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="vue">Vue / Nuxt</button>
-            <button class="filter-btn" data-filter="react">React / Next</button>
-            <button class="filter-btn" data-filter="others">Others</button>
-        </div>
-        <div class="projects-grid">
+            <div class="filter-container" role="group" aria-label="Filter by technology">
+                <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-btn" data-filter="vue" aria-pressed="false">Vue / Nuxt</button>
+                <button class="filter-btn" data-filter="react" aria-pressed="false">React / Next</button>
+                <button class="filter-btn" data-filter="others" aria-pressed="false">Others</button>
+                <output id="results">16 projects</output>
+            </div>
+            <div class="projects-grid">
 
             <!-- Project 1: DDS -->
-            <div class="project-card highlight" data-category="others" onclick="openModal(this)">
+            <div class="project-card highlight" data-category="others" data-flow="dds">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/dds.png" alt="DDS Preview" class="project-card-image" style="object-fit: cover;">
+                    <img src="./assets/dds.png" alt="DDS Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Daging di Hari Sabtu (DDS)</h3>
+                    <h3>
+                        <button class="case-link">Daging di Hari Sabtu (DDS)
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Community</span>
                         <span class="tag">Web Platform</span>
@@ -95,7 +96,7 @@
                     </div>
                 </div>
                 <div class="hidden-details">
-                    <span class="meta-eyebrow" style="color: var(--gold);">Founder & Lead Developer</span>
+                    <span class="meta-eyebrow">Founder & Lead Developer</span>
                     <div class="meta-desc">A web-based learning community platform that serves as a space for sharing
                         knowledge, skills, and experiences for free in a casual yet high-quality environment. Every
                         Saturday, the community hosts thematic discussion sessions—ranging from Web Dev and UI/UX to
@@ -106,13 +107,16 @@
             </div>
 
             <!-- Project 2: PLTS Atap -->
-            <div class="project-card" data-category="vue" onclick="openModal(this)">
+            <div class="project-card" data-category="vue" data-flow="solar">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/plts.png" alt="PLTS Atap Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/plts.png" alt="PLTS Atap Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>PLTS Atap (Front & Back Office)</h3>
+                    <h3>
+                        <button class="case-link">PLTS Atap (Front & Back Office)
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Vue 3</span>
                         <span class="tag">Pinia</span>
@@ -156,13 +160,16 @@
             </div>
 
             <!-- Project 3: Admin Dashboard EV & Green Energy -->
-            <div class="project-card" data-category="vue" onclick="openModal(this)">
+            <div class="project-card" data-category="vue" data-flow="energy">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/backoffice.png" alt="Admin Dashboard EV Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/backoffice.png" alt="Admin Dashboard EV Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Admin Dashboard — EV & Green Energy</h3>
+                    <h3>
+                        <button class="case-link">Admin Dashboard — EV & Green Energy
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Nuxt.js</span>
                         <span class="tag">Vuex</span>
@@ -208,13 +215,16 @@
             </div>
 
             <!-- Project 4: Online Survey Management System -->
-            <div class="project-card" data-category="vue" onclick="openModal(this)">
+            <div class="project-card" data-category="vue" data-flow="survey">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/survei-app.png" alt="Survey Management Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/survei-app.png" alt="Survey Management Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Online Survey Management System</h3>
+                    <h3>
+                        <button class="case-link">Online Survey Management System
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Vue 3</span>
                         <span class="tag">Vite 7</span>
@@ -261,13 +271,16 @@
             </div>
 
             <!-- Project 5: MIV Frontend — Master RTR -->
-            <div class="project-card" data-category="vue" onclick="openModal(this)">
+            <div class="project-card" data-category="vue" data-flow="miv">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/miv.png" alt="MIV Master RTR Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/miv.png" alt="MIV Master RTR Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>MIV - Master Instansi Vertikal</h3>
+                    <h3>
+                        <button class="case-link">MIV - Master Instansi Vertikal
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Vue 3</span>
                         <span class="tag">Microfrontend</span>
@@ -314,13 +327,16 @@
             </div>
 
             <!-- Project 6: NEWITO Frontend Porting -->
-            <div class="project-card" data-category="vue" onclick="openModal(this)">
+            <div class="project-card" data-category="vue" data-flow="porting">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/newito-porting.png" alt="NEWITO Porting Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/newito-porting.png" alt="NEWITO Porting Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>NEWITO Porting</h3>
+                    <h3>
+                        <button class="case-link">NEWITO Porting
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Vue 3</span>
                         <span class="tag">Vite 5</span>
@@ -370,12 +386,16 @@
             </div>
 
             <!-- Project 7: RME -->
-            <div class="project-card" data-category="react" onclick="openModal(this)">
+            <div class="project-card" data-category="react" data-flow="clinic">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/rme.png" alt="RME Preview" class="project-card-image" style="object-fit: cover;">
+                    <img src="./assets/rme.png" alt="RME Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Electronic Medical Record (RME)</h3>
+                    <h3>
+                        <button class="case-link">Electronic Medical Record (RME)
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Next.js 15</span>
                         <span class="tag">React 19</span>
@@ -413,13 +433,16 @@
             </div>
 
             <!-- Project 8: Mining ERP -->
-            <div class="project-card" data-category="react" onclick="openModal(this)">
+            <div class="project-card" data-category="react" data-flow="mining">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/zodiak-group.jpeg" alt="ERP Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/zodiak-group.jpeg" alt="ERP Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Mining ERP</h3>
+                    <h3>
+                        <button class="case-link">Mining ERP
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">React JS</span>
                         <span class="tag">MySQL</span>
@@ -438,13 +461,16 @@
             </div>
 
             <!-- Project 9: Geotour Batur -->
-            <div class="project-card" data-category="react" onclick="openModal(this)">
+            <div class="project-card" data-category="react" data-flow="geotour">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/geotour.jpeg" alt="Geotour Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/geotour.jpeg" alt="Geotour Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Geotour Batur</h3>
+                    <h3>
+                        <button class="case-link">Geotour Batur
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">ReactJs</span>
                         <span class="tag">Bootstrap</span>
@@ -461,13 +487,16 @@
             </div>
 
             <!-- Project 10: Arya Fire -->
-            <div class="project-card" data-category="others" onclick="openModal(this)">
+            <div class="project-card" data-category="others" data-flow="fire">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/arya-fire.jpeg" alt="Arya Fire Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/arya-fire.jpeg" alt="Arya Fire Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Arya Fire</h3>
+                    <h3>
+                        <button class="case-link">Arya Fire
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">PHP</span>
                         <span class="tag">MySQL</span>
@@ -489,13 +518,16 @@
             </div>
 
             <!-- Project 11: Wedding Invitation -->
-            <div class="project-card" data-category="others" onclick="openModal(this)">
+            <div class="project-card" data-category="others" data-flow="wedding">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/wedding.png" alt="Wedding Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/wedding.png" alt="Wedding Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Wedding Invitation</h3>
+                    <h3>
+                        <button class="case-link">Wedding Invitation
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">HTML</span>
                         <span class="tag">CSS</span>
@@ -513,13 +545,16 @@
             </div>
 
             <!-- Project 12: Kas Kita -->
-            <div class="project-card" data-category="react" onclick="openModal(this)">
+            <div class="project-card" data-category="react" data-flow="savings">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/kaskita.png" alt="Kas Kita Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/kaskita.png" alt="Kas Kita Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Kas Kita</h3>
+                    <h3>
+                        <button class="case-link">Kas Kita
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Next.js 16</span>
                         <span class="tag">TypeScript</span>
@@ -563,13 +598,16 @@
             </div>
 
             <!-- Project 13: Nizara AI -->
-            <div class="project-card" data-category="react" onclick="openModal(this)">
+            <div class="project-card" data-category="react" data-flow="nizara">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/nizarai.png" alt="Nizara AI Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/nizarai.png" alt="Nizara AI Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Nizara AI</h3>
+                    <h3>
+                        <button class="case-link">Nizara AI
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Laravel</span>
                         <span class="tag">React</span>
@@ -614,12 +652,16 @@
             </div>
 
             <!-- Project 14: RTR -->
-            <div class="project-card" data-category="vue" onclick="openModal(this)">
+            <div id="rtr" class="project-card" data-category="vue" data-flow="rtr">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/rtr.png" alt="RTR Preview" class="project-card-image" style="object-fit: cover;">
+                    <img src="./assets/rtr.png" alt="RTR Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>RTR — Record to Report</h3>
+                    <h3>
+                        <button class="case-link">RTR — Record to Report
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Vue.js</span>
                         <span class="tag">Micro-Frontend</span>
@@ -667,13 +709,16 @@
             </div>
 
             <!-- Project 15: NEWITO (NEWITO) -->
-            <div class="project-card" data-category="vue" onclick="openModal(this)">
+            <div class="project-card" data-category="vue" data-flow="dispatch">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/new-ito.jpg" alt="NEWITO Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/new-ito.jpg" alt="NEWITO Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>NEWITO</h3>
+                    <h3>
+                        <button class="case-link">NEWITO
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Vue.js</span>
                         <span class="tag">Leaflet.js</span>
@@ -713,13 +758,16 @@
             </div>
 
             <!-- Project 16: Portal Pelanggan PLN -->
-            <div class="project-card" data-category="vue" onclick="openModal(this)">
+            <div class="project-card" data-category="vue" data-flow="portal">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/layanan-pln.jpg" alt="Portal Pelanggan PLN Preview" class="project-card-image"
-                        style="object-fit: cover;" onerror="this.src='nizar-bg (2).png'">
+                    <img src="./assets/layanan-pln.jpg" alt="Portal Pelanggan PLN Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Portal Pelanggan PLN</h3>
+                    <h3>
+                        <button class="case-link">Portal Pelanggan PLN
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Nuxt.js</span>
                         <span class="tag">Vue.js</span>
@@ -769,121 +817,71 @@
                     </div>
                 </div>
             </div>
+            </div>
+        </section>
+    </main>
 
-        </div>
-    </section>
-
-    <!-- CONTACT / FOOTER -->
     <footer id="contact">
-        <div class="footer-top">
-            <h2 class="footer-title">Let's Connect</h2>
-            <p class="footer-subtitle">Open for opportunities</p>
-        </div>
-
-        <div class="footer-links-wrapper">
-            <a href="https://github.com/nizarmarifat25" target="_blank" class="footer-link-card" aria-label="GitHub">
-                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path
-                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                    </path>
+        <div class="footer-inner">
+            <a href="#main" class="round back-top" aria-label="Back to top"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+            <span class="eyebrow"><i>04</i> Contact</span>
+            <h2 class="footer-title reveal">Let's build something <em>worth keeping.</em></h2>
+            <a href="mailto:nizarmarifat253@gmail.com" onclick="copyEmail(event)" class="footer-email"
+                aria-label="Copy email address nizarmarifat253@gmail.com">nizarmarifat253@gmail.com
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="3" y="7" width="13" height="15" rx="3"/><path d="M8 7V5q0-3 3-3h7q3 0 3 3v9q0 3-3 3h-2"/>
                 </svg>
             </a>
 
-            <a href="https://wa.me/6282258766060" target="_blank" class="footer-link-card" aria-label="WhatsApp">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                    <path
-                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                </svg>
-            </a>
-
-            <a href="#" onclick="copyEmail(event)" class="footer-link-card" aria-label="Email">
-                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-            </a>
-
-            <a href="https://www.linkedin.com/in/nizar-marifat/" target="_blank" class="footer-link-card"
-                aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                    <rect x="2" y="9" width="4" height="12"></rect>
-                    <circle cx="4" cy="4" r="2"></circle>
-                </svg>
-            </a>
+            <div class="footer-links-wrapper">
+                <a href="https://www.linkedin.com/in/nizar-marifat/" target="_blank" rel="noopener"
+                    class="footer-link-card">
+                    <span>LinkedIn</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                </a>
+                <a href="https://github.com/nizarmarifat25" target="_blank" rel="noopener" class="footer-link-card">
+                    <span>GitHub</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                </a>
+                <a href="https://wa.me/6282258766060" target="_blank" rel="noopener" class="footer-link-card">
+                    <span>WhatsApp</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                </a>
+                <a href="https://www.instagram.com/nizarmarifat/" target="_blank" rel="noopener"
+                    class="footer-link-card">
+                    <span>Instagram</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                </a>
+            </div>
         </div>
 
         <div class="footer-bottom">
-            <span>&#169; 2026 Nizar Marifat. All rights reserved.</span>
-            <span>Crafted with passion.</span>
+            <span>&#169; 2026 Nizar Marifat</span>
+            <span>Designed &amp; built in Jakarta</span>
         </div>
     </footer>
 
-    <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="toast">Email copied to clipboard!</div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <!-- MODAL COMPONENT (Hidden by Default) -->
-    <div id="project-modal" class="modal-overlay" onclick="closeModal(event)">
-        <div class="modal-container" onclick="event.stopPropagation()">
-            <button class="btn-close" onclick="closeModal(event)">&times;</button>
-            <img id="modal-img" src="" alt="Project Preview" class="modal-img-preview">
-
-            <div id="modal-eyebrow" class="eyebrow"></div>
-            <h2 id="modal-title"></h2>
-            <div id="modal-desc"></div>
-            <div id="modal-features"></div>
-
-            <div id="modal-tags" class="stack-tags" style="margin-top: 20px;"></div>
+    <dialog id="project-modal" aria-label="Project details">
+        <div class="deck-pages"></div>
+        <div class="deck-header">
+            <span class="deck-status" role="status" aria-atomic="true"></span>
+            <button class="btn-close round" aria-label="Close project" autofocus>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+            </button>
         </div>
-    </div>
-
-    <!-- JS SCRIPT FOR MODAL LOGIC -->
-    <script src="./script.js" defer></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            const projectCards = document.querySelectorAll('.projects-grid .project-card');
-
-            // 1. Initial Animation with Staggering
-            projectCards.forEach((card, index) => {
-                card.classList.add('animate-in');
-                card.style.animationDelay = (index * 0.1) + 's';
-            });
-
-            // 2. Filter Logic
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-
-                    const filter = btn.getAttribute('data-filter');
-
-                    let visibleCount = 0;
-                    projectCards.forEach(card => {
-                        card.classList.remove('animate-in');
-                        card.style.animationDelay = '0s';
-
-                        const category = card.getAttribute('data-category');
-                        if (filter === 'all' || category === filter) {
-                            card.classList.remove('hidden');
-
-                            // slight delay to re-trigger animation
-                            setTimeout(() => {
-                                card.classList.add('animate-in');
-                                card.style.animationDelay = (visibleCount * 0.1) + 's';
-                                visibleCount++;
-                            }, 10);
-                        } else {
-                            card.classList.add('hidden');
-                        }
-                    });
-                });
-            });
-        });
-    </script>
+        <div class="deck-controls">
+            <button class="round" aria-label="Previous card" data-step="-1">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+            </button>
+            <div class="deck-dots"></div>
+            <button class="round" aria-label="Next card" data-step="1">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+            </button>
+        </div>
+        <span class="deck-hint" aria-hidden="true">Drag to explore</span>
+    </dialog>
 </body>
 
 </html>

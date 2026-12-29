@@ -5,12 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nizar Marifat — Frontend Engineer</title>
+    <meta name="theme-color" content="#faf7ec">
 
     <!-- SEO Meta Tags -->
     <meta name="description"
-        content="Portfolio of Nizar Marifat, a passionate Frontend Engineer specializing in building enterprise web applications, modern UIs, and robust architectures using Vue, React, and modern JavaScript.">
+        content="Portfolio of Nizar Marifat, a Frontend Engineer building enterprise web platforms, microfrontend architectures, and analytics dashboards with Vue, Nuxt, and React.">
     <meta name="keywords"
-        content="Nizar Marifat, Frontend Engineer, Web Developer, Vue.js, React.js, Portfolio, UI/UX, Web Platform">
+        content="Nizar Marifat, Frontend Engineer, Web Developer, Vue.js, Nuxt.js, React.js, Microfrontend, Portfolio, UI/UX">
     <meta name="author" content="Nizar Marifat">
 
     <!-- Open Graph / Facebook -->
@@ -18,130 +19,280 @@
     <meta property="og:url" content="https://nizarmarifat.com/">
     <meta property="og:title" content="Nizar Marifat — Frontend Engineer">
     <meta property="og:description"
-        content="Portfolio of Nizar Marifat, a passionate Frontend Engineer specializing in building enterprise web applications and modern UIs.">
-    <meta property="og:image" content="./assets/nizar-bg.png">
+        content="Frontend Engineer building enterprise web platforms, microfrontend architectures, and analytics dashboards.">
+    <meta property="og:image" content="./assets/nizar-bt-2.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://nizarmarifat.com/">
     <meta property="twitter:title" content="Nizar Marifat — Frontend Engineer">
     <meta property="twitter:description"
-        content="Portfolio of Nizar Marifat, a passionate Frontend Engineer specializing in building enterprise web applications and modern UIs.">
-    <meta property="twitter:image" content="./assets/nizar-bg.png">
+        content="Frontend Engineer building enterprise web platforms, microfrontend architectures, and analytics dashboards.">
+    <meta property="twitter:image" content="./assets/nizar-bt-2.png">
 
     <link rel="icon" type="image/png" href="./assets/nizar-bt-2.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./deck.css">
+    <link rel="stylesheet" href="./desktop.css">
+    <link rel="stylesheet" href="./career.css">
+    <script src="./script.js" defer></script>
+    <script src="./assets/vendor/gsap/gsap.min.js" defer></script>
+    <script src="./project-flows.js" defer></script>
+    <script src="./deck.js" defer></script>
+    <script src="./assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="./desktop.js" defer></script>
+    <script src="./hero.js" defer></script>
+    <script src="./career.js" defer></script>
 </head>
 
 <body>
-
-    <!-- NAVBAR -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-brand">Nizar</div>
-        <div class="nav-links">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="preloader" id="preloader" aria-hidden="true"><span id="preBar"></span><span id="preCount"></span></div>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <nav class="navbar" id="navbar" aria-label="Main">
+        <a class="nav-brand" href="#hero" aria-label="Nizar Marifat home">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M24 1v46M1 24h46M8 8l32 32M8 40 40 8" stroke="currentColor" stroke-width="9"/>
+            </svg>nizar<span>.</span>
+        </a>
+        <button class="hamburger-menu" id="hamburgerMenu" aria-controls="navigation" aria-expanded="false"
+            aria-label="Toggle navigation"><span></span><span></span></button>
+        <div class="nav-links" id="navigation">
             <a href="#hero" class="nav-link active">Home</a>
             <a href="#about" class="nav-link">About</a>
             <a href="#experience" class="nav-link">Experience</a>
-            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#projects" class="nav-link">Work</a>
         </div>
-        <div class="hamburger-menu" id="hamburgerMenu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+        <a href="#contact" class="btn talk" data-magnetic>Let's talk <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
     </nav>
+    <main id="main">
+        <div id="hero">
+            <div class="story-sticky">
+                <section class="hero-stage" aria-label="Introduction">
+                    <div class="hero-fill" aria-hidden="true"></div>
+                    <div class="hero-board">
+                        <div class="cover tile">
+                            <div class="role">
+                                <svg viewBox="0 0 36 28" aria-hidden="true" stroke="currentColor" stroke-width="3" fill="none">
+                                    <path d="m11 6-8 8 8 8M25 6l8 8-8 8M21 1l-6 26"/>
+                                </svg>Frontend Engineer
+                            </div>
+                            <h1>
+                                <span>Nizar
+                                    <svg class="bloom" data-parallax="14" viewBox="0 0 150 146" aria-hidden="true">
+                                        <path d="M70 4C88-4 88 16 84 52 104 18 119 5 130 17 142 31 119 48 96 63 128 54 151 55 149 74 147 91 122 83 96 83 124 98 142 113 128 126 115 138 98 115 84 95 88 125 85 147 67 145 50 143 61 113 64 94 45 121 29 139 16 125 4 111 32 94 50 82 17 91-2 89 1 71 4 53 27 62 50 63 27 48 9 30 23 19 36 9 52 33 65 52 62 26 60 9 70 4Z" fill="currentColor"/>
+                                    </svg>
+                                </span>
+                                <span>Marifat</span>
+                            </h1>
+                            <div class="cover-actions">
+                                <a href="#projects" class="btn work-btn" data-magnetic>View my work <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+                                <a href="https://github.com/nizarmarifat25" class="round" target="_blank" rel="noopener" aria-label="GitHub, nizarmarifat25">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                                        <path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.7-1.4-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.7 4.8 18.7 5 18.7 5c.7 1.7.3 3 .2 3.3.8.8 1.3 1.9 1.3 3.2 0 4.6-2.9 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/>
+                                    </svg>
+                                </a>
+                                <a href="https://www.linkedin.com/in/nizar-marifat/" class="round" target="_blank" rel="noopener" aria-label="LinkedIn, Nizar Marifat">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.5 8.5v10h3.2v-10Zm1.6-5.3a1.9 1.9 0 1 0 .01 3.8 1.9 1.9 0 0 0-.01-3.8Zm4 5.3v10h3.2v-5.3c0-3 3.8-3.2 3.8 0v5.3h3.1v-6c0-5.2-5.3-5.1-7-2.8V9.5Z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
 
-    <!-- SCROLL PROGRESS BAR -->
-    <div id="scroll-progress"></div>
+                        <div class="portrait tile">
+                            <img class="portrait-photo" src="assets/nizar-bt-2.png" alt="Nizar Marifat" fetchpriority="high">
+                            <svg class="rays" data-parallax="-10" viewBox="0 0 110 110" fill="currentColor" aria-hidden="true">
+                                <path d="M85 62Q54 5 70 4Q84-1 85 62M69 76Q0 49 14 35Q24 25 69 76M57 95Q1 110 1 97Q-2 84 57 95"/>
+                            </svg>
+                            <div class="scribble" data-parallax="8" aria-hidden="true">Hey, it's me!
+                                <svg viewBox="0 0 120 83" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+                                    <path d="M102 7C123 52 61 72 61 39 61 20 92 35 69 59Q46 81 8 56M24 54 5 55l9 17"/>
+                                </svg>
+                            </div>
+                            <svg class="sparkles" viewBox="0 0 88 100" fill="currentColor" aria-hidden="true">
+                                <path d="M34 16Q37 54 66 59 37 62 34 100 30 62 1 59 31 55 34 16M70 0Q71 21 88 23 72 25 70 46 67 25 52 23 68 20 70 0"/>
+                            </svg>
+                            <div class="stamp" data-parallax="-15">
+                                <svg viewBox="0 0 180 180" aria-hidden="true">
+                                    <path fill="var(--lime)" d="M90 8Q105 -4.8 115.3 12Q133.6 4.5 138.2 23.7Q157.9 22.1 156.3 41.8Q175.5 46.4 168 64.7Q184.8 75 172 90Q184.8 105 168 115.3Q175.5 133.6 156.3 138.2Q157.9 157.9 138.2 156.3Q133.6 175.5 115.3 168Q105 184.8 90 172Q75 184.8 64.7 168Q46.4 175.5 41.8 156.3Q22.1 157.9 23.7 138.2Q4.5 133.6 12 115.3Q-4.8 105 8 90Q-4.8 75 12 64.7Q4.5 46.4 23.7 41.8Q22.1 22.1 41.8 23.7Q46.4 4.5 64.7 12Q75 -4.8 90 8Z"/>
+                                    <path id="circle-type" fill="none" d="M90 90m-61 0a61 61 0 1 1 122 0a61 61 0 1 1-122 0"/>
+                                    <text fill="currentColor"><textPath href="#circle-type" textLength="383">CREATIVE DEVELOPER ✳ CREATIVE DEVELOPER ✳ </textPath></text>
+                                    <g transform="rotate(-14 90 90)" fill="currentColor">
+                                        <ellipse cx="78" cy="78" rx="6" ry="15"/><ellipse cx="102" cy="78" rx="6" ry="15"/>
+                                        <path d="M56 98c11 37 56 38 68-1m-74 4 12-6m56-1 12 6" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
 
-    <!-- HERO -->
-    <section class="hero-magazine" id="hero">
-        <div class="hero-spotlight" id="heroSpotlight"></div>
-        <div class="hero-bg-text-wrapper hero-anim-bg-text" data-parallax="0.02">
-            <h1 class="hero-bg-text">Nizar</h1>
+                        <div class="location tile">
+                            <span class="label">Based in</span>
+                            <strong>Jakarta, ID</strong>
+                            <span id="local-time">WIB · UTC+7</span>
+                            <svg viewBox="0 0 150 150" class="globe" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                                <circle cx="75" cy="75" r="71"/>
+                                <ellipse cx="75" cy="75" rx="49" ry="71"/><ellipse cx="75" cy="75" rx="18" ry="71"/>
+                                <path d="M4 75h142M11 44q64 15 128 0M11 106q64-15 128 0M29 21q46 13 92 0M29 129q46-13 92 0"/>
+                            </svg>
+                        </div>
+                        <a href="#stack" class="tools tile">
+                            <span class="label">Tech stack</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                            <img src="assets/stack.svg" width="448" height="88" alt="Vue, React, Nuxt, Next, Tailwind CSS and JavaScript">
+                        </a>
+                        <a href="#experience" class="tenure tile">
+                            <strong>5<span>+</span></strong>
+                            <span>Years of<br>experience</span>
+                            <img src="assets/sprint.svg" alt="" width="170" height="176">
+                        </a>
+                    </div>
+                </section>
+                <div class="boot-scene" aria-hidden="true">
+                    <img class="machine" src="assets/nizar-computer.svg" width="600" height="600" alt="">
+                </div>
+                <div id="about"></div>
+                <div class="os-viewport">
+                    <section class="os-screen" aria-label="About me">
+                        <div class="os-bar">
+                            <strong><span aria-hidden="true">✳</span> Nizar OS</strong>
+                            <div class="os-status">
+                                <svg viewBox="0 0 24 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M2 6q10-9 20 0M5 10q7-6 14 0M9 14q3-3 6 0m-4 3h2"/>
+                                </svg>
+                                Jakarta <span id="desk-time">WIB</span>
+                            </div>
+                        </div>
+                        <div class="os-workspace">
+                            <div class="os-icons" role="group" aria-label="Desktop shortcuts">
+                                <button data-panel="profile" aria-pressed="true">
+                                    <svg viewBox="0 0 56 50" aria-hidden="true"><path fill="#ff7c36" d="M3 15V7h17l6 6h23v27H3Z"/><path fill="#fffbee" d="M8 19v-4h38v5"/><path fill="#ffb55c" d="M3 19h50l-5 25H5Z"/><path fill="none" d="M21 28v2m11-2v2m-13 3q7 8 14 0"/></svg>
+                                    About me
+                                </button>
+                                <button data-panel="skills" aria-pressed="false">
+                                    <svg viewBox="0 0 56 50" aria-hidden="true"><path fill="#3457ff" d="M8 5h37l5 6v34H8Z"/><path fill="#faf7ec" d="M16 5h24v14H16ZM14 45V25h30v20Z"/><path d="M33 7v10M19 31h20m-20 6h13"/></svg>
+                                    Skills
+                                </button>
+                                <a href="#experience">
+                                    <svg viewBox="0 0 56 50" aria-hidden="true"><path fill="#ffc766" d="M5 16h46v28H5Z"/><path fill="none" d="M21 15V9h15v6"/><path fill="#ff702e" d="M3 14h50v13L28 32 3 27Z"/><path fill="#faf7ec" d="M25 26h7v9h-7Z"/></svg>
+                                    Experience
+                                </a>
+                                <a href="#projects">
+                                    <svg viewBox="0 0 56 50" aria-hidden="true"><path fill="#d2ff3d" d="M4 9h46v32H4Z"/><path fill="#faf7ec" d="M10 16h43v29H10Z"/><path d="M10 23h43m-39-4h3m3 0h2M25 29l-5 5 5 4m12-9 5 5-5 4m-4-11-4 13" fill="none"/></svg>
+                                    Projects
+                                </a>
+                            </div>
+                            <div class="os-window">
+                                <div class="title-bar">
+                                    <span class="filename" aria-live="polite">About.txt</span>
+                                    <span class="grip"></span>
+                                    <button type="button" class="minimize" aria-label="Minimize window">
+                                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12h12" stroke="currentColor" stroke-width="2"/></svg>
+                                    </button>
+                                    <button type="button" class="maximize" aria-label="Maximize window" aria-pressed="false">
+                                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2ZM2 5h12" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                                    </button>
+                                </div>
+                                <div class="os-profile">
+                                    <div class="intro-copy">
+                                        <p class="os-headline">Hey, I'm <span>Nizar!</span></p>
+                                        <h2 class="lead">I build the web platforms that large organisations <em>actually run on</em> — and I make them feel effortless.</h2>
+                                        <a href="#story" class="btn story-link">Read my story <span aria-hidden="true">↓</span></a>
+                                    </div>
+                                    <figure class="snapshot">
+                                        <div><img src="assets/nizar-bt-2.png" alt="" width="665" height="373"></div>
+                                        <figcaption>Jakarta, ID</figcaption>
+                                        <img src="assets/sprint.svg" class="mini-sun" alt="" width="170" height="176">
+                                    </figure>
+                                </div>
+                                <div class="os-skills" hidden>
+                                    <h2>My toolbox</h2>
+                                    <img src="assets/stack.svg" width="448" height="88" alt="">
+                                </div>
+                                <div class="about-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-number" data-target="5">5+</div>
+                                        <div class="stat-label">Years Exp</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number" data-target="11">11+</div>
+                                        <div class="stat-label">Projects</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number" data-target="4">4+</div>
+                                        <div class="stat-label">Companies</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
         </div>
-        <div class="hero-image-wrapper hero-anim-photo" data-parallax="0.05">
-            <img src="nizar-bg (2).png" alt="Nizar Marifat" class="hero-image">
-        </div>
-        <div class="hero-content-magazine">
-            <div class="hero-left-vertical hero-anim-left" data-parallax="-0.03">
-                <div class="cycling-text-wrapper">
-                    <p class="cycle-word active" id="cycleWord">SECURE</p>
-                    <p class="cycle-word">MODERN</p>
-                    <p class="cycle-word">SCALABLE</p>
-                </div>
-            </div>
-            <div class="hero-social-links hero-anim-social">
-                <div class="social-item">
-                    <span class="social-label">linkedin:</span>
-                    <a href="https://www.linkedin.com/in/nizar-marifat/" target="_blank"
-                        class="social-handle">/in/nizar-marifat</a>
-                </div>
-                <div class="social-item">
-                    <span class="social-label">github:</span>
-                    <a href="https://github.com/nizarmarifat25" target="_blank"
-                        class="social-handle">/nizarmarifat25</a>
-                </div>
-            </div>
-            <div class="hero-right-top hero-anim-right" data-parallax="0.04">
-                <p>FRONTEND<br>ENGINEER</p>
-            </div>
-            <div class="hero-front-title-wrapper hero-anim-title" data-parallax="-0.02">
-                <h2 class="hero-front-title">
-                    WEB<br>
-                    <span class="outline-text">DEV</span>
-                </h2>
-            </div>
-        </div>
-    </section>
 
-    <!-- ABOUT -->
-    <section class="about" id="about">
-        <div class="about-header">
-            <span class="eyebrow">Introduction</span>
-            <h2 class="section-title">About Me</h2>
-            <div style="width: 60px; height: 2px; background: var(--gold); margin-bottom: 20px;"></div>
-            <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--gold);">// Est. 2021
-            </p>
-
-            <!-- Stat Counters -->
-            <div class="about-stats" style="margin-top: 28px;">
-                <div class="stat-item">
-                    <div class="stat-number" data-target="5">0</div>
-                    <div class="stat-label">Years Exp</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="11">0</div>
-                    <div class="stat-label">Projects</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="4">0</div>
-                    <div class="stat-label">Companies</div>
+        <section class="about section" id="story" aria-label="My story">
+            <div class="about-header">
+                <h2 class="eyebrow"><i>01</i> My story</h2>
+                <div class="principles">
+                    <span>Principles</span>
+                    <span class="cycling-text-wrapper">
+                        <span class="cycle-word active">Secure</span>
+                        <span class="cycle-word">Modern</span>
+                        <span class="cycle-word">Scalable</span>
+                    </span>
                 </div>
             </div>
-        </div>
-
-        <div class="about-content-wrapper">
-            <div class="about-content reveal">
-                <p>Since beginning my professional journey in 2021, I've evolved from building foundational websites to
-                    engineering complex, enterprise-level microfrontends. With 5 years of hands-on experience, I
-                    specialize in crafting secure, scalable, and modern web applications that serve millions of users.
+            <div class="story-print">
+                <p class="story-type">
+                    <span class="story-line">
+                        <span>I started in</span>
+                        <span class="story-year">2021</span>
+                        <span>with simple</span>
+                    </span>
+                    <span class="story-line">
+                        <span>websites.</span>
+                        <span class="story-world" aria-hidden="true">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+                                <circle cx="50" cy="50" r="46"/>
+                                <ellipse cx="50" cy="50" rx="31" ry="46"/>
+                                <ellipse cx="50" cy="50" rx="11" ry="46"/>
+                                <path d="M4 50h92M10 27q40 13 80 0M10 73q40-13 80 0"/>
+                            </svg>
+                        </span>
+                        <span>Five years later,</span>
+                    </span>
+                    <span class="story-line">
+                        <span>I build</span>
+                        <a class="story-project" href="projects.html#rtr" aria-label="Open the RTR case study" aria-haspopup="dialog">
+                            <img src="assets/rtr.png" alt="" loading="lazy" decoding="async">
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                                <path d="M4 20 20 4M4 4h16v16"/>
+                            </svg>
+                        </a>
+                        <span>scalable</span>
+                    </span>
+                    <span class="story-line">
+                        <em class="story-script">microfrontend<svg viewBox="0 0 320 35" aria-hidden="true" preserveAspectRatio="none">
+                            <path pathLength="1" d="M4 23Q108 -6 307 12Q142 9 48 31" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg></em>
+                        <span>architectures.</span>
+                    </span>
                 </p>
-                <p>I thrive at the intersection of robust system architecture and intuitive UI/UX. Having collaborated
-                    extensively with diverse teams—from product managers to backend engineers—I value clear
-                    communication and continuously strive to translate intricate business needs into seamless,
-                    user-centric digital experiences.</p>
             </div>
-
-            <div class="tech-stack-box reveal">
-                <h4>Tech Stack</h4>
-                <p>I specialize in a variety of languages, frameworks, and tools that allow me to build robust and
-                    scalable applications.</p>
+            <div class="story-notes">
+                <p>At PLN, I built the frontend for RTR (Record to Report). It brings financial reporting, credit control and accounts receivable into one place, with live data from SAP.</p>
+                <p>I used Vue.js, TypeScript and Vite Module Federation to connect RTR to a larger platform. Across projects serving millions of users, I work with product managers and backend engineers to make complex workflows feel simple.</p>
+            </div>
+            <div class="story-signoff">
+                <a href="mailto:nizarmarifat253@gmail.com" onclick="copyEmail(event)" class="btn" data-magnetic
+                    aria-label="Let's build something together — copy email address">Let's build something together
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                </a>
+                <span class="signature">— Nizar Marifat</span>
+            </div>
+            <div id="stack" class="tech-stack-box reveal">
+                <h3>Tech Stack</h3>
                 <div class="stack-tags">
                     <span class="tag">Vue.js (Pinia, Vuex)</span>
                     <span class="tag">React.js</span>
@@ -153,29 +304,254 @@
                     <span class="tag">Microfrontend</span>
                 </div>
             </div>
-
-            <div class="reveal" style="margin-top: 40px;">
-                <p style="font-size: 0.95rem; margin-bottom: 14px; color: var(--cream-dim);">Ready to bring your ideas
-                    to life?</p>
-                <a href="#" onclick="copyEmail(event)" class="cta-btn">Let's build something amazing together</a>
+        </section>
+        <div class="marquee">
+            <button class="round pause-motion" aria-label="Pause scrolling text" aria-pressed="false"></button>
+            <div class="marquee-track" aria-hidden="true">
+                <div class="marquee-group">
+                    <span>Enterprise Platforms</span>
+                    <span>Microfrontend Architecture</span>
+                    <span>Analytics Dashboards</span>
+                    <span>Design Systems</span>
+                    <span>Vue &amp; Nuxt</span>
+                    <span>REST API Design</span>
+                </div>
+                <div class="marquee-group">
+                    <span>Enterprise Platforms</span>
+                    <span>Microfrontend Architecture</span>
+                    <span>Analytics Dashboards</span>
+                    <span>Design Systems</span>
+                    <span>Vue &amp; Nuxt</span>
+                    <span>REST API Design</span>
+                </div>
             </div>
         </div>
-    </section>
 
-    <!-- EXPERIENCE -->
-    <section class="experience" id="experience">
-        <span class="eyebrow">Career Path</span>
-        <h2 class="section-title">My Work Experience</h2>
-
-        <div class="timeline-v2">
-            <!-- Job 1 -->
-            <div class="timeline-item-v2">
-                <div class="timeline-date-v2">Aug 2022 - Present</div>
-                <div class="timeline-dot active"></div>
-                <div class="timeline-content-v2">
-                    <span class="badge-current">● Current</span>
-                    <h3 class="timeline-title">Web Software Engineer</h3>
-                    <div class="timeline-company">PLN ICON PLUS</div>
+        <section class="experience section" id="experience">
+            <div class="career-stage" hidden>
+                <div class="career-top">
+                    <h2 class="eyebrow"><i>02</i> Work experience</h2>
+                    <span class="career-rule"></span>
+                    <span class="career-count" aria-hidden="true">01 / 05</span>
+                    <a href="#projects">Skip to work ↓</a>
+                </div>
+                <div class="career-body">
+                    <div class="career-copy">
+                        <div class="chapter-time">
+                            <span class="chapter-year" aria-hidden="true"><span></span></span>
+                            <span class="chapter-date"></span>
+                        </div>
+                        <div class="chapter-title" aria-hidden="true"><span><b></b></span><span><b></b></span></div>
+                        <div class="chapter-info">
+                            <h3 class="chapter-role"></h3>
+                            <p class="chapter-company"></p>
+                            <p class="chapter-note"></p>
+                        </div>
+                        <button class="chapter-open btn" type="button" aria-haspopup="dialog">Role details <span aria-hidden="true">↗</span></button>
+                    </div>
+                    <div class="career-art">
+                        <svg class="workbench" viewBox="0 0 800 570" fill="none" stroke="#171714" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" aria-hidden="true">
+                            <defs>
+                                <pattern id="desk-dots" width="11" height="11" patternUnits="userSpaceOnUse">
+                                    <circle cx="3" cy="3" r="1.4" fill="#171714" stroke="none"/>
+                                </pattern>
+                                <pattern id="desk-keys" width="20" height="14" patternUnits="userSpaceOnUse">
+                                    <rect width="16" height="10" x="1" y="1" rx="2" fill="#faf7ec" stroke-width="2"/>
+                                </pattern>
+                                <g id="desk-cloud" fill="#fffdf6">
+                                    <path d="M0 45Q-6 17 29 22C34-12 99-11 99 23C116 10 138 19 139 33Q173 33 170 51H0Z"/>
+                                </g>
+                                <g id="desk-asterisk" stroke-width="8">
+                                    <path d="M0-19V19M-19 0H19M-13-13L13 13M-13 13L13-13"/>
+                                </g>
+                            </defs>
+                            <!-- Daylight follows the chapters. -->
+                            <path class="desk-sky" fill="#a7d5ff" stroke="none" d="M0 0H800V570H0Z"/>
+                            <path fill="url(#desk-dots)" opacity=".23" stroke="none" d="M0 0H800V570H0Z"/>
+                            <g class="desk-sun">
+                                <g transform="translate(151 114) rotate(-14)">
+                                    <path fill="#ff702e" d="M0-100L15-74 40-91 44-61 73-67 66-38 95-31 75-10 102 10 73 18 86 47 56 46 59 79 32 65 19 96 0 76-21 96-31 66-59 80-56 48-88 49-73 20-102 10-77-9-95-34-65-38-74-68-43-62-39-92-16-75Z"/>
+                                    <circle r="65" fill="#ffda53"/>
+                                    <path fill="#171714" d="M-61-23H64L59-1Q53 26 24 10L8-12H0L-13 8Q-45 26-55 1Z"/>
+                                    <path stroke="#fff" stroke-width="3" d="M-41-2L-28-15M-30-1L-19-13M29-2L42-15M40-1L51-12"/>
+                                    <path d="M-23 24Q6 54 32 23M25 20L36 25" stroke-width="5"/>
+                                </g>
+                            </g>
+                            <g class="desk-clouds">
+                                <use href="#desk-cloud" x="-40" y="140"/>
+                                <use href="#desk-cloud" x="436" y="52"/>
+                                <use href="#desk-cloud" x="708" y="197"/>
+                            </g>
+                            <g class="desk-city" fill="#98a2f6" stroke-width="3">
+                                <path d="M-20 348V237H60V296H126V263H195V338H515V295H597V254H683V306H729V270H811V400H-20Z"/>
+                                <path stroke-dasharray="7 14" stroke-width="10" d="M5 260H54M5 279H54M5 298H54M5 317H54M613 277H671M613 296H671M613 315H671M743 290H815M743 309H815"/>
+                            </g>
+                            <path fill="#d2ff3d" d="M-18 327Q21 297 59 338Q86 317 121 347Q150 298 190 354H580Q653 300 680 351Q734 304 749 348Q780 315 815 316V415H-18Z"/>
+                            <path fill="#faafe2" d="M-10 378H810V590H-10Z"/>
+                            <path fill="#ff702e" d="M-12 537H818V578H-12Z"/>
+                            <path fill="url(#desk-dots)" stroke="none" d="M0 545H800V570H0Z"/>
+                            <g fill="#171714" stroke="none" opacity=".22">
+                                <ellipse cx="380" cy="443" rx="285" ry="32"/>
+                                <ellipse cx="680" cy="477" rx="77" ry="17"/>
+                            </g>
+                            <!-- A plant, second screen and headphones are added over time. -->
+                            <g class="desk-plant">
+                                <path fill="#60ce80" d="M100 350Q-17 330 13 246Q78 248 100 350M100 332Q30 195 107 177Q159 209 100 332M109 341Q115 237 184 244Q202 301 109 341"/>
+                                <path d="M105 345L36 270M105 345L103 204M104 345L164 265"/>
+                                <path fill="#ff702e" d="M48 340H158L140 408H65Z"/>
+                                <rect x="40" y="324" width="126" height="28" rx="9" fill="#faf7ec"/>
+                            </g>
+                            <g class="desk-extra">
+                                <path fill="#171714" d="M663 354H690V401H732V413H620V401H663Z"/>
+                                <g transform="rotate(6 677 313)">
+                                    <rect x="583" y="221" width="190" height="151" rx="14" fill="#171714"/>
+                                    <rect x="578" y="215" width="190" height="151" rx="14" fill="#faf7ec"/>
+                                    <rect x="590" y="227" width="166" height="115" rx="6" fill="#203fee"/>
+                                    <path d="M610 322V243H735M610 322H735" stroke="#faf7ec" stroke-width="3"/>
+                                    <path d="M628 305V285M650 305V269M672 305V283M694 305V259M716 305V254" stroke="#d2ff3d" stroke-width="13"/>
+                                    <circle cx="734" cy="354" r="4" fill="#ff702e"/>
+                                </g>
+                            </g>
+                            <g class="desk-monitor">
+                                <path fill="#f4f1df" d="M385 352L373 407 328 420Q322 433 337 435H505Q518 433 512 420L464 407 450 352Z"/>
+                                <path fill="#171714" d="M382 378H457L462 394H378Z"/>
+                                <rect x="249" y="152" width="347" height="231" rx="20" fill="#171714"/>
+                                <rect x="241" y="145" width="347" height="231" rx="20" fill="#faf7ec"/>
+                                <circle cx="561" cy="361" r="5" fill="#d2ff3d"/>
+                                <rect x="257" y="161" width="315" height="186" rx="6" fill="#203fee"/>
+                                <g class="desk-server">
+                                    <rect x="289" y="194" width="250" height="117" rx="12" fill="#171714"/>
+                                    <rect x="282" y="186" width="250" height="117" rx="12" fill="#faf7ec"/>
+                                    <path d="M282 213H532"/>
+                                    <circle cx="299" cy="200" r="5" fill="#ff702e" stroke="none"/>
+                                    <circle cx="316" cy="200" r="5" fill="#203fee" stroke="none"/>
+                                    <text x="407" y="273" text-anchor="middle" font-family="Anton, sans-serif" font-size="44" fill="#171714" stroke="none">PHP + MySQL</text>
+                                </g>
+                                <g class="desk-remote">
+                                    <circle cx="414" cy="254" r="74" fill="#d2ff3d"/>
+                                    <ellipse cx="414" cy="254" rx="35" ry="74"/>
+                                    <path d="M340 254H488M414 180V328M353 217Q414 236 475 217M353 291Q414 272 475 291"/>
+                                    <path fill="#ff702e" d="M455 252L520 291 494 298 485 326Z"/>
+                                    <path stroke="#faf7ec" d="M309 206H339M324 191V221M505 215H535M520 200V230"/>
+                                </g>
+                                <g class="desk-work">
+                                    <rect x="258" y="162" width="313" height="184" rx="6" fill="#faf7ec"/>
+                                    <text x="271" y="198" fill="#171714" font-size="28" font-family="Anton, sans-serif" stroke="none">SELECTED <tspan fill="#203fee">PROJECTS</tspan></text>
+                                    <rect x="272" y="212" width="143" height="120" rx="8" fill="#ffd7b5" stroke="none"/>
+                                    <rect x="422" y="212" width="135" height="120" rx="8" fill="#bacdff" stroke="none"/>
+                                    <image href="assets/dds.png" x="281" y="220" width="125" height="104"/>
+                                    <image href="assets/plts.png" x="429" y="220" width="121" height="104"/>
+                                </g>
+                            </g>
+                            <g class="desk-laptop">
+                                <rect x="46" y="288" width="260" height="169" rx="13" fill="#171714"/>
+                                <rect x="41" y="282" width="260" height="169" rx="13" fill="#faf7ec"/>
+                                <rect x="53" y="295" width="236" height="141" rx="6" fill="#203fee"/>
+                                <g class="desk-code">
+                                    <rect x="77" y="319" width="187" height="104" rx="8" fill="#171714"/>
+                                    <rect x="72" y="314" width="187" height="104" rx="8" fill="#faf7ec" stroke-width="3"/>
+                                    <path d="M72 336H259" stroke-width="2.5"/>
+                                    <path d="M83 325H121" stroke="#171714" stroke-dasharray="1 10" stroke-width="6"/>
+                                    <path d="M125 357L103 376 125 395M208 357L230 376 208 395M180 351L150 401" stroke-width="11"/>
+                                </g>
+                                <g class="desk-react" stroke="#faf7ec" stroke-width="3.6">
+                                    <ellipse cx="171" cy="366" rx="73" ry="24"/>
+                                    <ellipse cx="171" cy="366" rx="73" ry="24" transform="rotate(60 171 366)"/>
+                                    <ellipse cx="171" cy="366" rx="73" ry="24" transform="rotate(-60 171 366)"/>
+                                    <circle cx="171" cy="366" r="8" fill="#d2ff3d" stroke="none"/>
+                                </g>
+                                <g class="desk-vue" stroke="none">
+                                    <path fill="#d2ff3d" d="M100 308H242L171 425Z"/>
+                                    <path fill="#171714" d="M128 308H214L171 382Z"/>
+                                    <path fill="#203fee" d="M151 308H191L171 344Z"/>
+                                </g>
+                                <path fill="#171714" d="M19 452H323V471Q323 478 314 478H28Q19 478 19 471Z"/>
+                                <path fill="#faf7ec" d="M42 447H300L323 465H19Z"/>
+                                <path d="M133 453H207" stroke-width="5"/>
+                            </g>
+                            <g class="desk-keyboard">
+                                <path fill="#171714" d="M355 453H573L595 508V515H328V508Z"/>
+                                <path fill="#eeeada" d="M354 453H573L595 507H328Z"/>
+                                <path d="M358 459H568L580 499H343Z" fill="url(#desk-keys)" stroke="none"/>
+                                <rect x="402" y="487" width="102" height="10" rx="3" fill="#ff702e" stroke-width="2"/>
+                                <path d="M642 460Q658 397 568 425T509 386" stroke-width="4"/>
+                                <rect x="620" y="456" width="46" height="56" rx="22" fill="#faf7ec"/>
+                                <path d="M643 457V475"/>
+                            </g>
+                            <g class="desk-headphones" transform="translate(227 135) rotate(-24)">
+                                <path d="M0 108V54C0-19 114-19 114 54V108" stroke-width="19"/>
+                                <path d="M0 85V54C0-19 114-19 114 54V85" stroke="#ff702e" stroke-width="11"/>
+                                <rect x="-12" y="76" width="39" height="65" rx="15" fill="#ff702e"/>
+                                <rect x="87" y="76" width="39" height="65" rx="15" fill="#ff702e"/>
+                                <path d="M23 86V131M90 86V131" stroke-width="11"/>
+                            </g>
+                            <g class="desk-mug">
+                                <path fill="#faf7ec" d="M682 400H723C766 400 766 457 723 457H682ZM704 414V443H723C746 443 746 414 723 414Z" fill-rule="evenodd"/>
+                                <path fill="#d2ff3d" d="M630 392H717V450Q717 472 695 472H652Q630 472 630 450Z"/>
+                                <ellipse cx="673.5" cy="392" rx="43.5" ry="10" fill="#171714"/>
+                                <path d="M649 434Q674 463 697 434M663 416V424M682 416V424" stroke-width="6"/>
+                                <path d="M657 378C675 363 638 358 656 341M685 371C700 357 671 348 689 333" stroke="#faf7ec" stroke-width="6"/>
+                            </g>
+                            <g class="desk-sticker">
+                                <g transform="rotate(-12 192 405)">
+                                    <rect x="89" y="370" width="202" height="74" rx="37" fill="#171714"/>
+                                    <rect x="89" y="364" width="202" height="74" rx="37" fill="#d2ff3d"/>
+                                    <text class="desk-stack" x="190" y="414" fill="#171714" stroke="none" text-anchor="middle" font-size="37" font-weight="800">Bootstrap</text>
+                                </g>
+                            </g>
+                            <g class="desk-glint">
+                                <use href="#desk-asterisk" x="560" y="142"/>
+                                <path fill="#faf7ec" d="M192 190Q194 221 220 221Q192 223 192 253Q190 222 164 221Q191 219 192 190Z"/>
+                            </g>
+                            <g transform="rotate(-8 589 51)">
+                                <text x="533" y="47" font-family="Caveat, cursive" font-size="33" font-weight="700" stroke="none" fill="#171714">Pull me!</text>
+                                <path d="M582 53Q591 82 638 74M624 64L639 74 630 88" stroke-width="3.5"/>
+                            </g>
+                            <path class="desk-cord" d="M683-10 Q690 38 696 94" stroke-width="16"/>
+                            <path class="desk-thread" d="M683-10 Q690 38 696 94" stroke-width="4" stroke="#d2ff3d" stroke-dasharray="8 9"/>
+                            <g class="desk-pass">
+                                <g transform="rotate(10 696 94)">
+                                    <rect x="627" y="73" width="146" height="190" rx="14" fill="#171714"/>
+                                    <rect x="622" y="68" width="146" height="190" rx="14" fill="#faf7ec"/>
+                                    <rect x="671" y="58" width="48" height="24" rx="7" fill="#ff702e"/>
+                                    <rect x="635" y="94" width="120" height="95" rx="6" fill="#d2ff3d"/>
+                                    <svg x="637" y="96" width="116" height="91" overflow="hidden">
+                                        <image href="assets/nizar-bt-2.png" x="-18" y="-2" width="152" height="168" preserveAspectRatio="xMidYMin slice"/>
+                                    </svg>
+                                    <text class="desk-name" x="695" y="216" text-anchor="middle" font-weight="900" font-size="21" stroke="none" fill="#171714">SOCKET</text>
+                                    <path d="M641 235H750" stroke-linecap="butt" stroke-dasharray="3 3 5 3 2 4 7 2 2 4" stroke-width="16"/>
+                                </g>
+                            </g>
+                        </svg>
+                        <button class="pass-hit" type="button" aria-label="Open role details. Drag the ID badge to swing it."></button>
+                        <span class="desk-tip" aria-hidden="true"></span>
+                    </div>
+                </div>
+                <div class="career-controls" role="group" aria-label="Choose a career chapter">
+                    <button class="round chapter-back" type="button" aria-label="Previous role">←</button>
+                    <div class="career-track"></div>
+                    <button class="round chapter-next" type="button" aria-label="Next role">→</button>
+                </div>
+            </div>
+            <dialog id="job-dialog" aria-labelledby="job-title">
+                <form method="dialog"><button class="round" aria-label="Close role details" autofocus>×</button></form>
+                <p class="job-period"></p>
+                <h2 id="job-title"></h2>
+                <p class="job-company"></p>
+                <div class="job-tasks"></div>
+            </dialog>
+            <div class="career-header">
+                <span class="eyebrow"><i>02</i> Career path</span>
+                <h2 class="section-title reveal">Work <em>Experience</em></h2>
+                <img class="studio" width="394" height="290" src="assets/studio.svg" loading="lazy" alt="">
+            </div>
+            <div class="timeline">
+                <details class="timeline-item reveal" data-headline="Building|at scale." data-year="Now" data-badge="ICON PLUS" data-tech="Vue" data-story="I lead web development, design interfaces and build APIs for enterprise applications." open>
+                    <summary>
+                        <span class="date">Aug 2022 — Present <span class="badge-current">Current</span></span>
+                        <strong>Web Software Engineer</strong>
+                        <span>PLN ICON PLUS</span>
+                    </summary>
                     <ul class="timeline-desc">
                         <li>Lead the development and maintenance of scalable web applications.</li>
                         <li>Actively contribute to the UI/UX design for both web and mobile platforms.</li>
@@ -183,16 +559,13 @@
                             Nuxt.js.</li>
                         <li>Architect and implement RESTful APIs leveraging Express.js and the Spring Framework.</li>
                     </ul>
-                </div>
-            </div>
-
-            <!-- Job 2 -->
-            <div class="timeline-item-v2">
-                <div class="timeline-date-v2">Feb 2024 – May 2024</div>
-                <div class="timeline-dot"></div>
-                <div class="timeline-content-v2">
-                    <h3 class="timeline-title">Frontend Developer</h3>
-                    <div class="timeline-company">PT Igoid Bisnis Global (Remote)</div>
+                </details>
+                <details class="timeline-item reveal" data-headline="Remote|mode." data-year="2024" data-badge="IGOID" data-tech="Nuxt" data-story="Alongside my role at PLN, I worked remotely with designers to build faster Nuxt interfaces.">
+                    <summary>
+                        <span class="date">Feb 2024 — May 2024</span>
+                        <strong>Frontend Developer</strong>
+                        <span>PT Igoid Bisnis Global — Remote</span>
+                    </summary>
                     <ul class="timeline-desc">
                         <li>Created highly performant web applications using Nuxt.js and styled them with Tailwind CSS.
                         </li>
@@ -201,74 +574,69 @@
                         <li>Improved page loading performance by optimizing code and implementing asynchronous loading
                             techniques.</li>
                     </ul>
-                </div>
-            </div>
-
-            <!-- Job 3 -->
-            <div class="timeline-item-v2">
-                <div class="timeline-date-v2">Jun 2022 – Aug 2022</div>
-                <div class="timeline-dot"></div>
-                <div class="timeline-content-v2">
-                    <h3 class="timeline-title">Fullstack Developer</h3>
-                    <div class="timeline-company">Self Employed</div>
+                </details>
+                <details class="timeline-item reveal" data-headline="Full|stack." data-year="2022" data-badge="SELF" data-tech="PHP" data-story="I took on both sides of the app, from JavaScript interfaces to PHP and MySQL queries.">
+                    <summary>
+                        <span class="date">Jun 2022 — Aug 2022</span>
+                        <strong>Fullstack Developer</strong>
+                        <span>Self Employed</span>
+                    </summary>
                     <ul class="timeline-desc">
                         <li>Architected full-stack web applications using PHP, JavaScript, and MySQL.</li>
                         <li>Designed and optimized complex database queries to power dynamic frontend interfaces.</li>
                     </ul>
-                </div>
-            </div>
-
-            <!-- Job 4 -->
-            <div class="timeline-item-v2">
-                <div class="timeline-date-v2">Sep 2021 - Jun 2022</div>
-                <div class="timeline-dot"></div>
-                <div class="timeline-content-v2">
-                    <h3 class="timeline-title">Frontend Developer</h3>
-                    <div class="timeline-company">Socket Space Indonesia</div>
+                </details>
+                <details class="timeline-item reveal" data-headline="Going|live." data-year="2021" data-badge="SOCKET" data-tech="React" data-story="I built interactive React interfaces and worked with the backend team to connect them to real APIs.">
+                    <summary>
+                        <span class="date">Sep 2021 — Jun 2022</span>
+                        <strong>Frontend Developer</strong>
+                        <span>Socket Space Indonesia</span>
+                    </summary>
                     <ul class="timeline-desc">
                         <li>Developed interactive web applications using the React.js framework.</li>
                         <li>Designed and implemented innovative solutions tailored to user needs and web standards.</li>
                         <li>Collaborated closely with the Backend Team to ensure seamless API integration.</li>
                     </ul>
-                </div>
-            </div>
-
-            <!-- Job 5 -->
-            <div class="timeline-item-v2">
-                <div class="timeline-date-v2">Jun 2021 - Sep 2021</div>
-                <div class="timeline-dot"></div>
-                <div class="timeline-content-v2">
-                    <h3 class="timeline-title">Jr Frontend</h3>
-                    <div class="timeline-company">Socket Space Indonesia</div>
+                </details>
+                <details class="timeline-item reveal" data-headline="First|commit." data-year="2021" data-badge="SOCKET" data-tech="Bootstrap" data-story="I started with responsive layouts, getting the same page to work on phones and desktops.">
+                    <summary>
+                        <span class="date">Jun 2021 — Sep 2021</span>
+                        <strong>Jr Frontend</strong>
+                        <span>Socket Space Indonesia</span>
+                    </summary>
                     <ul class="timeline-desc">
                         <li>Developed responsive web applications utilizing the Bootstrap framework.</li>
                     </ul>
+                </details>
+            </div>
+        </section>
+
+        <section class="projects section" id="projects">
+            <div class="work-content">
+            <div class="projects-header">
+                <div>
+                    <span class="eyebrow"><i>03</i> Selected work</span>
+                    <h2 class="section-title reveal">Selected <em>projects</em></h2>
+                </div>
+                <div class="slider-controls">
+                    <button class="round prev" aria-label="Previous project"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button>
+                    <button class="round play" aria-label="Pause automatic scrolling"></button>
+                    <button class="round next" aria-label="Next project"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS (CAROUSEL SLIDER) -->
-    <section class="projects" id="projects">
-        <div class="projects-header">
-            <div>
-                <span class="eyebrow">Portfolio</span>
-                <h2 class="section-title" style="margin-bottom: 5px;">My Selected Projects</h2>
-                <p style="color: var(--cream-dim); font-size: 0.9rem; font-style: italic;">* Swipe or use arrows to
-                    explore. Click on any card for details.</p>
-            </div>
-
-        </div>
-
-        <div class="slider-container" id="projectSlider">
+            <div class="slider-container" id="projectSlider" role="region" aria-label="Selected projects" tabindex="0">
 
             <!-- Project 1: DDS -->
-            <div class="project-card highlight" onclick="openModal(this)">
+            <div class="project-card highlight" data-flow="dds">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/dds.png" alt="DDS Preview" class="project-card-image" style="object-fit: cover;">
+                    <img src="./assets/dds.png" alt="DDS Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Daging di Hari Sabtu (DDS)</h3>
+                    <h3>
+                        <button class="case-link">Daging di Hari Sabtu (DDS)
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Community</span>
                         <span class="tag">Web Platform</span>
@@ -276,7 +644,7 @@
                     </div>
                 </div>
                 <div class="hidden-details">
-                    <span class="meta-eyebrow" style="color: var(--gold);">Founder & Lead Developer</span>
+                    <span class="meta-eyebrow">Founder &amp; Lead Developer</span>
                     <div class="meta-desc">A web-based learning community platform that serves as a space for sharing
                         knowledge, skills, and experiences for free in a casual yet high-quality environment. Every
                         Saturday, the community hosts thematic discussion sessions—ranging from Web Dev and UI/UX to
@@ -287,13 +655,16 @@
             </div>
 
             <!-- Project 2: PLTS Atap -->
-            <div class="project-card" onclick="openModal(this)">
+            <div class="project-card" id="plts-atap" data-flow="solar">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/plts.png" alt="PLTS Atap Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/plts.png" alt="PLTS Atap Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>PLTS Atap (Front & Back Office)</h3>
+                    <h3>
+                        <button class="case-link">PLTS Atap (Front &amp; Back Office)
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Vue 3</span>
                         <span class="tag">Pinia</span>
@@ -313,12 +684,13 @@
                             <li><strong>Complex Form Handling:</strong> Built extensive technical registration forms
                                 handling document uploads, capacity validation, and real-time regional quota tracking.
                             </li>
-                            <li><strong>Dynamic RBAC & Approvals:</strong> Designed multi-level verification workflows
-                                across hierarchical units.</li>
+                            <li><strong>Dynamic RBAC &amp; Approvals:</strong> Designed multi-level verification
+                                workflows across hierarchical units.</li>
                             <li><strong>Geospatial Mapping:</strong> Integrated Leaflet maps for visual tracking and
                                 monitoring of solar panel installations.</li>
-                            <li><strong>Enterprise Security & DevOps:</strong> Utilized CryptoJS (AES) for client-side
-                                encryption of sensitive data, fully containerized with Docker and GitLab CI/CD.</li>
+                            <li><strong>Enterprise Security &amp; DevOps:</strong> Utilized CryptoJS (AES) for
+                                client-side encryption of sensitive data, fully containerized with Docker and GitLab
+                                CI/CD.</li>
                         </ul>
                     </div>
                     <div class="meta-tags">
@@ -337,13 +709,16 @@
             </div>
 
             <!-- Project 3: Admin Dashboard EV & Green Energy -->
-            <div class="project-card" onclick="openModal(this)">
+            <div class="project-card" data-flow="energy">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/backoffice.png" alt="Admin Dashboard EV Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/backoffice.png" alt="Admin Dashboard EV Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Admin Dashboard — EV & Green Energy</h3>
+                    <h3>
+                        <button class="case-link">Admin Dashboard — EV &amp; Green Energy
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Nuxt.js</span>
                         <span class="tag">Vuex</span>
@@ -358,7 +733,7 @@
                         unified real-time data management system.</div>
                     <div class="meta-features">
                         <ul>
-                            <li><strong>Dashboard & Analytics:</strong> Interactive data visualization for sales,
+                            <li><strong>Dashboard &amp; Analytics:</strong> Interactive data visualization for sales,
                                 customer realization, and performance comparisons using Highcharts.</li>
                             <li><strong>Request Management:</strong> Multi-level approval workflows for EVs, RECs, and
                                 service requests.</li>
@@ -366,8 +741,8 @@
                                 transactions, and partner ecosystems (ATPM/Dealers).</li>
                             <li><strong>REC Management:</strong> Plant management, bundling, certification, and public
                                 news administration.</li>
-                            <li><strong>Dynamic CMS & RBAC:</strong> Complete content management capabilities coupled
-                                with strict Role-Based Access Control.</li>
+                            <li><strong>Dynamic CMS &amp; RBAC:</strong> Complete content management capabilities
+                                coupled with strict Role-Based Access Control.</li>
                             <li><strong>Advanced Utilities:</strong> In-browser PDF/Excel report generation and
                                 interactive geospatial mapping using Leaflet.</li>
                         </ul>
@@ -389,13 +764,16 @@
             </div>
 
             <!-- Project 4: Online Survey Management System -->
-            <div class="project-card" onclick="openModal(this)">
+            <div class="project-card" data-flow="survey">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/survei-app.png" alt="Survey Management Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/survei-app.png" alt="Survey Management Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>Online Survey Management System</h3>
+                    <h3>
+                        <button class="case-link">Online Survey Management System
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Vue 3</span>
                         <span class="tag">Vite 7</span>
@@ -412,12 +790,12 @@
                         <ul>
                             <li><strong>Analytics Dashboard:</strong> Real-time survey data visualization utilizing
                                 Chart.js (bar, pie, progress charts).</li>
-                            <li><strong>Task & Workflow Management:</strong> End-to-end Work Order (WO) assignment and
-                                reassignment for field agents.</li>
+                            <li><strong>Task &amp; Workflow Management:</strong> End-to-end Work Order (WO) assignment
+                                and reassignment for field agents.</li>
                             <li><strong>Field Agent Monitoring:</strong> Live performance tracking and field data
                                 collection management.</li>
-                            <li><strong>Advanced Tracking & Categorization:</strong> Ownership status tracking, change
-                                of ownership monitoring, and detailed failure categorization/analysis.</li>
+                            <li><strong>Advanced Tracking &amp; Categorization:</strong> Ownership status tracking,
+                                change of ownership monitoring, and detailed failure categorization/analysis.</li>
                             <li><strong>Document Management:</strong> Secure upload and administration of survey-related
                                 documents.</li>
                             <li><strong>Data Export:</strong> Direct generation and export of survey reports to Excel
@@ -432,7 +810,7 @@
                         <span class="tag">Reka UI</span>
                         <span class="tag">Pinia</span>
                         <span class="tag">TanStack Table</span>
-                        <span class="tag">VeeValidate & Zod</span>
+                        <span class="tag">VeeValidate &amp; Zod</span>
                         <span class="tag">Chart.js</span>
                         <span class="tag">Axios</span>
                         <span class="tag">Docker</span>
@@ -442,13 +820,16 @@
             </div>
 
             <!-- Project 5: MIV Frontend — Master RTR -->
-            <div class="project-card" onclick="openModal(this)">
+            <div class="project-card" data-flow="miv">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/miv.png" alt="MIV Master RTR Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/miv.png" alt="MIV Master RTR Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>MIV - Master Instansi Vertikal</h3>
+                    <h3>
+                        <button class="case-link">MIV — Master Instansi Vertikal
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Vue 3</span>
                         <span class="tag">Microfrontend</span>
@@ -495,13 +876,16 @@
             </div>
 
             <!-- Project 6: NEWITO Frontend Porting -->
-            <div class="project-card" onclick="openModal(this)">
+            <div class="project-card" data-flow="porting">
                 <div class="project-card-img-wrapper">
-                    <img src="./assets/newito-porting.png" alt="NEWITO Porting Preview" class="project-card-image"
-                        style="object-fit: cover;">
+                    <img src="./assets/newito-porting.png" alt="NEWITO Porting Preview" class="project-card-image" loading="lazy" decoding="async">
                 </div>
                 <div class="project-card-body">
-                    <h3>NEWITO Porting</h3>
+                    <h3>
+                        <button class="case-link">NEWITO Porting
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
                     <div class="stack-tags">
                         <span class="tag">Vue 3</span>
                         <span class="tag">Vite 5</span>
@@ -549,82 +933,135 @@
                     </div>
                 </div>
             </div>
+            </div>
+            <div class="see-all-wrapper">
+                <p>Drag or swipe to explore — open any card for the case study</p>
+                <a href="projects.html" class="btn" data-magnetic>See all projects <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+            </div>
+            </div>
+        </section>
+    </main>
 
-        </div>
-        <div class="see-all-wrapper">
-            <a href="projects.html" class="btn-see-all">SEE ALL PROJECTS</a>
-        </div>
-    </section>
-
-    <!-- CONTACT / FOOTER -->
     <footer id="contact">
-        <div class="footer-top">
-            <h2 class="footer-title">Let's Connect</h2>
-            <p class="footer-subtitle">Open for opportunities</p>
-        </div>
-
-        <div class="footer-links-wrapper">
-            <a href="https://github.com/nizarmarifat25" target="_blank" class="footer-link-card" aria-label="GitHub">
-                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path
-                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                    </path>
+        <div class="footer-inner">
+            <a href="#main" class="round back-top" aria-label="Back to top"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+            <span class="eyebrow"><i>04</i> Contact</span>
+            <h2 class="footer-title reveal">Let's build something <em>worth keeping.</em></h2>
+            <a href="mailto:nizarmarifat253@gmail.com" onclick="copyEmail(event)" class="footer-email"
+                aria-label="Copy email address nizarmarifat253@gmail.com">nizarmarifat253@gmail.com
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="3" y="7" width="13" height="15" rx="3"/><path d="M8 7V5q0-3 3-3h7q3 0 3 3v9q0 3-3 3h-2"/>
                 </svg>
             </a>
 
-            <a href="https://wa.me/6282258766060" target="_blank" class="footer-link-card" aria-label="WhatsApp">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                    <path
-                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                </svg>
-            </a>
-
-            <a href="#" onclick="copyEmail(event)" class="footer-link-card" aria-label="Email">
-                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-            </a>
-
-            <a href="https://www.linkedin.com/in/nizar-marifat/" target="_blank" class="footer-link-card"
-                aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                    <rect x="2" y="9" width="4" height="12"></rect>
-                    <circle cx="4" cy="4" r="2"></circle>
-                </svg>
-            </a>
+            <div class="footer-links-wrapper">
+                <a href="https://www.linkedin.com/in/nizar-marifat/" target="_blank" rel="noopener"
+                    class="footer-link-card">
+                    <span>LinkedIn</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                </a>
+                <a href="https://github.com/nizarmarifat25" target="_blank" rel="noopener" class="footer-link-card">
+                    <span>GitHub</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                </a>
+                <a href="https://wa.me/6282258766060" target="_blank" rel="noopener" class="footer-link-card">
+                    <span>WhatsApp</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                </a>
+                <a href="https://www.instagram.com/nizarmarifat/" target="_blank" rel="noopener"
+                    class="footer-link-card">
+                    <span>Instagram</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                </a>
+            </div>
         </div>
 
         <div class="footer-bottom">
-            <span>&#169; 2026 Nizar Marifat. All rights reserved.</span>
-            <span>Crafted with passion.</span>
+            <span>&#169; 2026 Nizar Marifat</span>
+            <span>Designed &amp; built in Jakarta</span>
         </div>
     </footer>
 
-    <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="toast">Email copied to clipboard!</div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <!-- MODAL COMPONENT (Hidden by Default) -->
-    <div id="project-modal" class="modal-overlay" onclick="closeModal(event)">
-        <div class="modal-container" onclick="event.stopPropagation()">
-            <button class="btn-close" onclick="closeModal(event)">&times;</button>
-            <img id="modal-img" src="" alt="Project Preview" class="modal-img-preview">
+    <!-- Story preview mirrors the RTR entry in the project archive. -->
+    <template id="rtr-case">
+            <div id="rtr" data-flow="rtr">
+                <div class="project-card-img-wrapper">
+                    <img src="./assets/rtr.png" alt="RTR Preview" class="project-card-image" loading="lazy" decoding="async">
+                </div>
+                <div class="project-card-body">
+                    <h3>
+                        <button class="case-link">RTR — Record to Report
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>
+                        </button>
+                    </h3>
+                    <div class="stack-tags">
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">Micro-Frontend</span>
+                        <span class="tag">SAP</span>
+                    </div>
+                </div>
+                <div class="hidden-details">
+                    <span class="meta-eyebrow">Enterprise Internal Web App · PLN</span>
+                    <div class="meta-desc">RTR (Record to Report) is an enterprise-grade internal web application built
+                        for PLN to support end-to-end financial processes — from transaction recording and credit
+                        control to accounts receivable management and centralized financial reporting. Architected as a
+                        Micro-Frontend, it integrates seamlessly into a larger application ecosystem via Vite Module
+                        Federation.</div>
+                    <div class="meta-features">
+                        <ul>
+                            <li><b>Centralized Reporting</b> — Main financial, control, and monitoring reports
+                                consolidated in a single platform.</li>
+                            <li><b>Credit Control</b> — Monitor PRR status, receivable write-offs, DUPR entries, and
+                                credit balance.</li>
+                            <li><b>Accounts Receivable</b> — Manage receivables, current balances, prepaid accounts, and
+                                outstanding arrears.</li>
+                            <li><b>Revenue Billing</b> — Track offline settlements, debit notes, restitutions, and DPP
+                                mutations.</li>
+                            <li><b>SAP Integration</b> — Direct connection to the company's SAP ERP system for live data
+                                sync.</li>
+                            <li><b>Vertical Instance Management</b> — Customer data management with multi-level
+                                verification and approval workflows.</li>
+                            <li><b>Global Menu Search</b> — Dynamic search across all RTR modules for fast navigation.
+                            </li>
+                            <li><b>Multi-Format Export</b> — Generate reports to Excel &amp; PDF directly from the
+                                browser.</li>
+                        </ul>
+                    </div>
+                    <div class="meta-tags">
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">Pinia</span>
+                        <span class="tag">Vite</span>
+                        <span class="tag">Module Federation</span>
+                        <span class="tag">Micro-Frontend</span>
+                        <span class="tag">SAP</span>
+                        <span class="tag">Ant Design Vue</span>
+                        <span class="tag">TypeScript</span>
+                    </div>
+                </div>
+            </div>
+    </template>
 
-            <div id="modal-eyebrow" class="eyebrow"></div>
-            <h2 id="modal-title"></h2>
-            <div id="modal-desc"></div>
-            <div id="modal-features"></div>
-
-            <div id="modal-tags" class="stack-tags" style="margin-top: 20px;"></div>
+    <dialog id="project-modal" aria-label="Project details">
+        <div class="deck-pages"></div>
+        <div class="deck-header">
+            <span class="deck-status" role="status" aria-atomic="true"></span>
+            <button class="btn-close round" aria-label="Close project" autofocus>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+            </button>
         </div>
-    </div>
-
-    <!-- JS SCRIPT FOR MODAL LOGIC -->
-    <script src="./script.js" defer></script>
+        <div class="deck-controls">
+            <button class="round" aria-label="Previous card" data-step="-1">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+            </button>
+            <div class="deck-dots"></div>
+            <button class="round" aria-label="Next card" data-step="1">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+            </button>
+        </div>
+        <span class="deck-hint" aria-hidden="true">Drag to explore</span>
+    </dialog>
 </body>
 
 </html>

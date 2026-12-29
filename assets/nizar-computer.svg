@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" stroke="#171714" stroke-width="6" stroke-linejoin="round">
+  <defs>
+    <pattern id="vents" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="6" height="12" fill="#171714" stroke="none"/>
+    </pattern>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.6" fill="#7287ff" stroke="none"/>
+    </pattern>
+    <path id="shine" fill="#d2ff3d" d="M0-22Q2-2 18 0 2 3 0 22-3 2-18 0-2-2 0-22Z" stroke="none"/>
+  </defs>
+  <ellipse cx="300" cy="569" rx="289" ry="16" fill="#171714"/>
+  <path fill="#958e7c" d="M171 441h258l32 83H139Z"/>
+  <rect fill="#efe5cb" x="41" y="496" width="518" height="71" rx="13"/>
+  <path fill="#bcb29b" d="M48 541h504l3 19-7 7H52l-8-6Z" stroke="none"/>
+  <path d="M46 541h508M69 521h175" stroke-linecap="round"/>
+  <path d="M294 510h190v21H294z" fill="url(#vents)" stroke="none"/>
+  <circle cx="522" cy="519" r="9" fill="#d2ff3d" stroke-width="4"/>
+  <rect x="17" y="22" width="566" height="450" rx="41" fill="#bcb29b"/>
+  <rect x="17" y="6" width="566" height="448" rx="40" fill="#faf7ec"/>
+  <rect x="46" y="31" width="508" height="358" rx="44" fill="#bcb29b" stroke-width="4"/>
+  <path d="M51 327v15q0 42 45 42h405q48 0 48-45v-18l-32 28H80Z" fill="#fff" stroke="none"/>
+  <rect x="62" y="44" width="476" height="332" rx="35" fill="#171714"/>
+  <rect x="72" y="54" width="456" height="312" rx="26" fill="#101743" stroke="none"/>
+  <rect x="72" y="54" width="456" height="312" rx="26" fill="url(#dots)" opacity=".46" stroke="none"/>
+  <use href="#shine" x="122" y="140"/><use href="#shine" x="473" y="265"/>
+  <path d="M465 107h18m-9-9v18M115 292h20m-10-10v20" stroke="#faf7ec" stroke-width="4"/>
+  <g transform="translate(73 419)" stroke="#203fee" stroke-width="8">
+    <path d="M-18 0h36M0-18v36M-13-13l26 26M13-13l-26 26"/>
+  </g>
+  <path d="M110 409h74v22h-74z" fill="url(#vents)" stroke="none"/>
+  <rect x="326" y="412" width="147" height="11" rx="5" fill="#171714"/>
+  <rect x="501" y="401" width="45" height="33" rx="8" fill="#ff702e" stroke-width="4"/>
+  <path d="M524 407v11" stroke="#171714" stroke-width="4"/>
+  <path d="M516 413a10 10 0 1 0 16 0" fill="none" stroke-width="3"/>
+</svg>

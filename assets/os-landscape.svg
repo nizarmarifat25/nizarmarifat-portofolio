@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" preserveAspectRatio="none" shape-rendering="crispEdges">
+  <defs>
+    <g id="cloud">
+      <path fill="#fffced" d="M0 22v-5h5v-4h6V9h7V4h5V0h13v4h5v6h8v4h6v4h6v4Z"/>
+      <path fill="#d0eeff" d="M0 22v-3h21v-3h14v-4h7v3h9v3h10v4Z"/>
+    </g>
+    <g id="flower">
+      <path fill="#fffbed" d="M-1-3h2v2h2v2H1v2h-2V1h-2v-2h2Z"/>
+      <path fill="#ff702e" d="M-1-1h2v2h-2Z"/>
+    </g>
+    <path id="grass" d="M0 0v-2h1v1h1v-3h1v3h1v-1h1v2Z" fill="#439841"/>
+    <pattern id="field" width="47" height="26" patternUnits="userSpaceOnUse">
+      <use href="#grass" x="5" y="7"/><use href="#grass" x="29" y="21"/>
+      <path d="M30 3h5v1h-5zm-17 14h3v2h-3z" fill="#e0ff55"/>
+    </pattern>
+  </defs>
+  <path fill="#82cbff" d="M0 0h400v225H0z"/>
+  <path fill="#9edbff" d="M0 78h400v147H0z"/>
+  <path fill="#b8e5ff" d="M0 118h400v107H0z"/>
+  <use href="#cloud" transform="translate(-12 42) scale(1.6)"/>
+  <use href="#cloud" transform="translate(108 8) scale(.8)"/>
+  <use href="#cloud" transform="translate(298 27) scale(1.15)"/>
+  <use href="#cloud" transform="translate(359 85) scale(1.5)"/>
+  <use href="#cloud" transform="translate(15 100) scale(.82)"/>
+  <path fill="#437bc7" d="M0 133h16v-8h13v-8h16v-9h19v10h13v7h10v9h33v19h160v-25h26v-10h15v-7h7v-9h16v-8h12v10h10v14h16v9h18v75H0z"/>
+  <path fill="#3674a6" d="M0 126h24v11h11v12h240v-8h35v-6h27v-8h17v-9h20v-7h26v66H0z"/>
+  <path fill="#55ad50" d="M0 137h15v-6h22v5h21v6h16v6h24v6h181v-7h42v-8h19v5h25v-9h35v90H0Z"/>
+  <path fill="#b9f33e" d="M0 146h27v5h21v6h23v4h32v6h199v-8h21v-6h25v-8h27v-5h25v85H0Z"/>
+  <path fill="#84d238" d="M0 187h33v-5h33v-5h43v4h39v8h118v-5h30v-7h29v-6h45v3h30v51H0z"/>
+  <path fill="url(#field)" d="M0 159h55v10h282v-10h63v66H0z"/>
+  <path fill="#ffedac" d="M198 165h12v10h-18v6h23v5h24v6h8v9h-17v7h-17v6h-9v11h-64v-8h12v-7h21v-6h24v-6h19v-5h-14v-5h-20v-6h-7v-6h23z"/>
+  <use href="#flower" x="35" y="185"/><use href="#flower" x="76" y="212"/><use href="#flower" x="65" y="205"/>
+  <use href="#flower" x="310" y="198"/><use href="#flower" x="358" y="211"/><use href="#flower" x="383" y="184"/>
+</svg>
